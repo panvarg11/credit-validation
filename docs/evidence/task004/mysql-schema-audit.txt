@@ -1,0 +1,40 @@
+check_name	departments	divipola_records	exposed_municipality_records	excluded_non_municipalized_areas	excluded_islands	bogota_record	orphan_municipalities	malformed_divipola_codes
+catalog_counts	33	1122	1103	18	1	1	0	0
+Table	Create Table
+departments	CREATE TABLE `departments` (\n  `code` varchar(2) NOT NULL,\n  `name` varchar(100) NOT NULL,\n  PRIMARY KEY (`code`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+Table	Create Table
+municipalities	CREATE TABLE `municipalities` (\n  `code` varchar(5) NOT NULL,\n  `division_type` varchar(32) DEFAULT NULL,\n  `name` varchar(120) NOT NULL,\n  `department_code` varchar(2) NOT NULL,\n  PRIMARY KEY (`code`),\n  KEY `FKstfbt0dglq7g788buh4xtsdda` (`department_code`),\n  CONSTRAINT `FKstfbt0dglq7g788buh4xtsdda` FOREIGN KEY (`department_code`) REFERENCES `departments` (`code`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+Table	Create Table
+people	CREATE TABLE `people` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `address` varchar(200) NOT NULL,\n  `birth_date` date NOT NULL,\n  `document_number` varchar(20) NOT NULL,\n  `document_type` enum('CC','CE','PAS','PPT') NOT NULL,\n  `first_name` varchar(100) NOT NULL,\n  `last_name` varchar(100) NOT NULL,\n  `marital_status` enum('COMMON_LAW','DIVORCED','MARRIED','SEPARATED','SINGLE','WIDOWED') NOT NULL,\n  `postal_code` varchar(6) DEFAULT NULL,\n  `department_code` varchar(2) NOT NULL,\n  `municipality_code` varchar(5) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uk_person_document` (`document_type`,`document_number`),\n  KEY `idx_person_municipality` (`municipality_code`),\n  KEY `FKpjnhd2qoojyg2fse5o2i2oa8q` (`department_code`),\n  CONSTRAINT `FK3a49vtifhs8xqsclp1s767923` FOREIGN KEY (`municipality_code`) REFERENCES `municipalities` (`code`),\n  CONSTRAINT `FKpjnhd2qoojyg2fse5o2i2oa8q` FOREIGN KEY (`department_code`) REFERENCES `departments` (`code`)\n) ENGINE=InnoDB AUTO_INCREMENT=51 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+Table	Create Table
+credit_applications	CREATE TABLE `credit_applications` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `active_person_id` bigint DEFAULT NULL,\n  `created_at` datetime(6) NOT NULL,\n  `dependents` int NOT NULL,\n  `monthly_expenses` decimal(13,2) NOT NULL,\n  `monthly_income` decimal(13,2) NOT NULL,\n  `requested_amount` decimal(13,2) NOT NULL,\n  `status` enum('ACTIVE','COMPLETED') NOT NULL,\n  `person_id` bigint NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uk_active_application_person` (`active_person_id`),\n  KEY `idx_application_person` (`person_id`),\n  KEY `idx_application_created_at` (`created_at`),\n  CONSTRAINT `FKamo3sdbhguou3nbnk622tkmr2` FOREIGN KEY (`person_id`) REFERENCES `people` (`id`),\n  CONSTRAINT `credit_applications_chk_1` CHECK ((((`status` <> _utf8mb4'ACTIVE') or ((`active_person_id` is not null) and (`active_person_id` = `person_id`))) and ((`status` <> _utf8mb4'COMPLETED') or (`active_person_id` is null))))\n) ENGINE=InnoDB AUTO_INCREMENT=28 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+TABLE_NAME	INDEX_NAME	SEQ_IN_INDEX	COLUMN_NAME	NON_UNIQUE
+credit_applications	idx_application_created_at	1	created_at	1
+credit_applications	idx_application_person	1	person_id	1
+credit_applications	PRIMARY	1	id	0
+credit_applications	uk_active_application_person	1	active_person_id	0
+departments	PRIMARY	1	code	0
+municipalities	FKstfbt0dglq7g788buh4xtsdda	1	department_code	1
+municipalities	PRIMARY	1	code	0
+people	FKpjnhd2qoojyg2fse5o2i2oa8q	1	department_code	1
+people	idx_person_municipality	1	municipality_code	1
+people	PRIMARY	1	id	0
+people	uk_person_document	1	document_type	0
+people	uk_person_document	2	document_number	0
+TABLE_NAME	CONSTRAINT_NAME	CONSTRAINT_TYPE
+credit_applications	credit_applications_chk_1	CHECK
+credit_applications	FKamo3sdbhguou3nbnk622tkmr2	FOREIGN KEY
+credit_applications	PRIMARY	PRIMARY KEY
+credit_applications	uk_active_application_person	UNIQUE
+departments	PRIMARY	PRIMARY KEY
+municipalities	FKstfbt0dglq7g788buh4xtsdda	FOREIGN KEY
+municipalities	PRIMARY	PRIMARY KEY
+people	FK3a49vtifhs8xqsclp1s767923	FOREIGN KEY
+people	FKpjnhd2qoojyg2fse5o2i2oa8q	FOREIGN KEY
+people	PRIMARY	PRIMARY KEY
+people	uk_person_document	UNIQUE
+TABLE_NAME	CONSTRAINT_NAME	COLUMN_NAME	REFERENCED_TABLE_NAME	REFERENCED_COLUMN_NAME
+credit_applications	FKamo3sdbhguou3nbnk622tkmr2	person_id	people	id
+municipalities	FKstfbt0dglq7g788buh4xtsdda	department_code	departments	code
+people	FK3a49vtifhs8xqsclp1s767923	municipality_code	municipalities	code
+people	FKpjnhd2qoojyg2fse5o2i2oa8q	department_code	departments	code

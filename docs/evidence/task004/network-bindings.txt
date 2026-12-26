@@ -1,0 +1,5 @@
+LISTEN 0      4096            127.0.0.1:3307       0.0.0.0:*                                               
+LISTEN 0      100    [::ffff:127.0.0.1]:8080             *:*    users:(("java",pid=89712,fd=85))           
+127.0.0.1:3307
+cv_task002_verify_20261226 mounted-at=/var/lib/mysql
+Default Vite proxy: HTTP 200; departments=33; Bogota=True

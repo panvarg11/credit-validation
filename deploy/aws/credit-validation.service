@@ -1,0 +1,28 @@
+[Unit]
+Description=Credit Validation Spring Boot backend
+After=network.target docker.service
+Wants=docker.service
+
+[Service]
+Type=simple
+User=credit-validation
+Group=credit-validation
+WorkingDirectory=/opt/credit-validation/current/backend
+EnvironmentFile=/etc/credit-validation/backend.env
+ExecStart=/usr/bin/java -Xms128m -Xmx512m -XX:MaxMetaspaceSize=192m -jar /opt/credit-validation/current/backend/app.jar
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0027
+LimitNOFILE=4096
+MemoryHigh=700M
+MemoryMax=900M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log/credit-validation
+
+[Install]
+WantedBy=multi-user.target

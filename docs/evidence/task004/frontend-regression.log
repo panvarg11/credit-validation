@@ -1,0 +1,33 @@
+
+> credit-validation-frontend@1.0.0 test
+> vitest run --reporter=dot
+
+
+ RUN  v5.1.2 <LOCAL_WORKSPACE>/frontend
+
+··························
+
+ Test Files  3 passed (3)
+      Tests  26 passed (26)
+   Start at  13:04:43
+   Duration  2.18s (tests 51%, environment 34%, transform 8%, import 4%, setup 4%)
+
+
+> credit-validation-frontend@1.0.0 lint
+> eslint .
+
+
+> credit-validation-frontend@1.0.0 build
+> vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 42 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.57 kB │ gzip:  0.36 kB
+dist/assets/index-BWGA8LZf.css  250.20 kB │ gzip: 35.82 kB
+dist/assets/index-Diircuzd.js   306.03 kB │ gzip: 93.50 kB
+
+✓ built in 225ms
+found 0 vulnerabilities

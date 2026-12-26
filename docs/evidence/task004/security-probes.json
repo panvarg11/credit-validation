@@ -1,0 +1,24 @@
+{
+  "sql_xss_input": {
+    "status": 400,
+    "structured_error": true,
+    "stack_trace_exposed": false
+  },
+  "cors_allowed": {
+    "status": 200,
+    "allow_origin": "http://localhost:5173"
+  },
+  "cors_rejected": {
+    "status": 403,
+    "allow_origin": null
+  },
+  "unauthenticated_local_api": {
+    "status": 200,
+    "authentication_implemented": false
+  },
+  "network_bindings": {
+    "backend": "127.0.0.1:8080",
+    "mysql": "127.0.0.1:3307",
+    "verification": "both service ports bind to loopback only"
+  }
+}

@@ -1,0 +1,19 @@
+services:
+  mysql:
+    container_name: credit-validation-task002-verification-mysql
+    environment:
+      MYSQL_DATABASE: cv_task002_verify
+      MYSQL_USER: cv_verify_user
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in backend/.env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in backend/.env}
+    ports: !override
+      - "127.0.0.1:3307:3306"
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p\"$${MYSQL_ROOT_PASSWORD}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  mysql_data:
+    name: cv_task002_verify_20261226

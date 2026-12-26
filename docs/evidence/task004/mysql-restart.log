@@ -1,0 +1,3 @@
+PASS Person persiste después de reiniciar Backend
+PASS CreditApplication y FK persisten después de reiniciar Backend
+RESTART_VERIFICATION_PASSED checks=2

@@ -1,0 +1,4 @@
+Level	Code	Message
+Warning	3819	Check constraint 'credit_applications_chk_1' is violated.
+applications_after_invalid_insert
+1

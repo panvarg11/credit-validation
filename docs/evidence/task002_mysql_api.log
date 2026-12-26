@@ -1,0 +1,236 @@
+PASS GET /v3/api-docs -> 200
+PASS OpenAPI publica 15 operaciones
+PASS GET /api/catalogs/departments -> 200
+PASS GET /api/catalogs/departments/11/municipalities -> 200
+PASS GET /api/catalogs/marital-statuses -> 200
+PASS GET /api/catalogs/document-types -> 200
+PASS Catálogo incluye 33 departamentos
+PASS GET /api/catalogs/departments/91/municipalities -> 200
+PASS GET /api/catalogs/departments/05/municipalities -> 200
+PASS GET /api/catalogs/departments/81/municipalities -> 200
+PASS GET /api/catalogs/departments/88/municipalities -> 200
+PASS GET /api/catalogs/departments/08/municipalities -> 200
+PASS GET /api/catalogs/departments/11/municipalities -> 200
+PASS GET /api/catalogs/departments/13/municipalities -> 200
+PASS GET /api/catalogs/departments/15/municipalities -> 200
+PASS GET /api/catalogs/departments/17/municipalities -> 200
+PASS GET /api/catalogs/departments/18/municipalities -> 200
+PASS GET /api/catalogs/departments/85/municipalities -> 200
+PASS GET /api/catalogs/departments/19/municipalities -> 200
+PASS GET /api/catalogs/departments/20/municipalities -> 200
+PASS GET /api/catalogs/departments/27/municipalities -> 200
+PASS GET /api/catalogs/departments/25/municipalities -> 200
+PASS GET /api/catalogs/departments/23/municipalities -> 200
+PASS GET /api/catalogs/departments/94/municipalities -> 200
+PASS GET /api/catalogs/departments/95/municipalities -> 200
+PASS GET /api/catalogs/departments/41/municipalities -> 200
+PASS GET /api/catalogs/departments/44/municipalities -> 200
+PASS GET /api/catalogs/departments/47/municipalities -> 200
+PASS GET /api/catalogs/departments/50/municipalities -> 200
+PASS GET /api/catalogs/departments/52/municipalities -> 200
+PASS GET /api/catalogs/departments/54/municipalities -> 200
+PASS GET /api/catalogs/departments/86/municipalities -> 200
+PASS GET /api/catalogs/departments/63/municipalities -> 200
+PASS GET /api/catalogs/departments/66/municipalities -> 200
+PASS GET /api/catalogs/departments/68/municipalities -> 200
+PASS GET /api/catalogs/departments/70/municipalities -> 200
+PASS GET /api/catalogs/departments/73/municipalities -> 200
+PASS GET /api/catalogs/departments/76/municipalities -> 200
+PASS GET /api/catalogs/departments/97/municipalities -> 200
+PASS GET /api/catalogs/departments/99/municipalities -> 200
+PASS Catálogo expone exclusivamente los 1.103 registros Municipio
+PASS Bogotá D.C. está en DIVIPOLA
+PASS Catálogo civil tiene seis valores
+PASS Catálogo documental es CC/CE/PPT/PAS
+PASS Códigos municipales tienen cinco dígitos y prefijo departamental
+PASS Fuente conserva 18 áreas no municipalizadas y una isla
+PASS Ningún código excluido aparece en catálogos
+PASS San Andrés Isla se excluye del endpoint municipal
+PASS Bogotá D.C. está clasificada y expuesta como Municipio
+PASS API rechaza división excluida 88001 (Isla)
+PASS API rechaza división excluida 91263 (Área no municipalizada)
+PASS API rechaza división excluida 91405 (Área no municipalizada)
+PASS API rechaza división excluida 91407 (Área no municipalizada)
+PASS API rechaza división excluida 91430 (Área no municipalizada)
+PASS API rechaza división excluida 91460 (Área no municipalizada)
+PASS API rechaza división excluida 91530 (Área no municipalizada)
+PASS API rechaza división excluida 91536 (Área no municipalizada)
+PASS API rechaza división excluida 91669 (Área no municipalizada)
+PASS API rechaza división excluida 91798 (Área no municipalizada)
+PASS API rechaza división excluida 94883 (Área no municipalizada)
+PASS API rechaza división excluida 94884 (Área no municipalizada)
+PASS API rechaza división excluida 94885 (Área no municipalizada)
+PASS API rechaza división excluida 94886 (Área no municipalizada)
+PASS API rechaza división excluida 94887 (Área no municipalizada)
+PASS API rechaza división excluida 94888 (Área no municipalizada)
+PASS API rechaza división excluida 97511 (Área no municipalizada)
+PASS API rechaza división excluida 97777 (Área no municipalizada)
+PASS API rechaza división excluida 97889 (Área no municipalizada)
+PASS Crear persona conserva ceros y normaliza espacios
+PASS GET /api/people -> 200
+PASS Consultar listado de personas
+PASS GET /api/people/224 -> 200
+PASS Consultar persona individual
+PASS PUT /api/people/224 -> 200
+PASS Actualizar campos permitidos de persona
+PASS PUT /api/people/224 -> 400
+PASS Identificación de persona es inmutable y error estructurado
+PASS GET /api/people/224 -> 200
+PASS PUT rechazado no cambia identificación
+PASS POST /api/people -> 400
+PASS Municipio de otro departamento rechazado
+PASS Identificación duplicada da HTTP 409
+PASS Pasaporte se normaliza a mayúsculas
+PASS Unicidad de pasaporte no distingue mayúsculas
+PASS Unicidad documental incluye el tipo
+PASS Campo Person obligatorio: documentType
+PASS Campo Person obligatorio: documentNumber
+PASS Campo Person obligatorio: firstName
+PASS Campo Person obligatorio: lastName
+PASS Campo Person obligatorio: birthDate
+PASS Campo Person obligatorio: address
+PASS Campo Person obligatorio: departmentCode
+PASS Campo Person obligatorio: municipalityCode
+PASS Campo Person obligatorio: maritalStatus
+PASS PostalCode es el único campo Person opcional
+PASS Aceptar edad mínima
+PASS Aceptar edad máxima
+PASS Rechazar fecha inválida 2009-12-26
+PASS Rechazar fecha inválida 1905-12-26
+PASS Rechazar fecha inválida 2026-12-27
+PASS Formato CC/1
+PASS Formato CC/10
+PASS Formato CC/11
+PASS Formato CE/1
+PASS Formato CE/10
+PASS Formato CE/11
+PASS Formato PPT/7
+PASS Formato PPT/6
+PASS Formato PPT/8
+PASS Formato PAS/5
+PASS Formato PAS/20
+PASS Formato PAS/4
+PASS Formato PAS/21
+PASS Rechazar número de documento vacío
+PASS PPT conserva ceros a la izquierda
+PASS Pasaporte rechaza caracteres no alfanuméricos
+PASS Validación de nombre longitud=1
+PASS Validación de nombre longitud=100
+PASS Validación de nombre longitud=101
+PASS Validación de nombre longitud=17
+PASS Validación de nombre longitud=5
+PASS Validación de nombre longitud=4
+PASS Validación de nombre longitud=0
+PASS Validación de nombre longitud=9
+PASS Apellido aplica validación de nombre
+PASS Validación de dirección longitud=5
+PASS Validación de dirección longitud=200
+PASS Validación de dirección longitud=4
+PASS Validación de dirección longitud=201
+PASS Validación de dirección longitud=14
+PASS Validación de código postal None
+PASS Validación de código postal 
+PASS Validación de código postal 012345
+PASS Validación de código postal 12345
+PASS Validación de código postal 1234567
+PASS Validación de código postal 12A456
+PASS Estado civil SINGLE
+PASS Estado civil MARRIED
+PASS Estado civil COMMON_LAW
+PASS Estado civil DIVORCED
+PASS Estado civil WIDOWED
+PASS Estado civil SEPARATED
+PASS Rechazar tipo TI
+PASS Rechazar relación municipio/departamento no válida
+PASS Rechazar departamento inexistente
+PASS Rechazar municipio inexistente
+PASS Crear persona para probar actualización territorial
+PASS API rechaza división excluida 88001 durante actualización directa
+PASS API rechaza división excluida 91263 durante actualización directa
+PASS API rechaza división excluida 91405 durante actualización directa
+PASS API rechaza división excluida 91407 durante actualización directa
+PASS API rechaza división excluida 91430 durante actualización directa
+PASS API rechaza división excluida 91460 durante actualización directa
+PASS API rechaza división excluida 91530 durante actualización directa
+PASS API rechaza división excluida 91536 durante actualización directa
+PASS API rechaza división excluida 91669 durante actualización directa
+PASS API rechaza división excluida 91798 durante actualización directa
+PASS API rechaza división excluida 94883 durante actualización directa
+PASS API rechaza división excluida 94884 durante actualización directa
+PASS API rechaza división excluida 94885 durante actualización directa
+PASS API rechaza división excluida 94886 durante actualización directa
+PASS API rechaza división excluida 94887 durante actualización directa
+PASS API rechaza división excluida 94888 durante actualización directa
+PASS API rechaza división excluida 97511 durante actualización directa
+PASS API rechaza división excluida 97777 durante actualización directa
+PASS API rechaza división excluida 97889 durante actualización directa
+PASS DELETE /api/people/252 -> 204
+PASS Crear persona base para solicitud
+PASS Campo CreditApplication obligatorio: personId
+PASS Campo CreditApplication obligatorio: monthlyIncome
+PASS Campo CreditApplication obligatorio: monthlyExpenses
+PASS Campo CreditApplication obligatorio: dependents
+PASS Campo CreditApplication obligatorio: requestedAmount
+PASS Crear solicitud acepta egresos mayores que ingresos y fija ACTIVE
+PASS GET /api/applications/999999999 -> 404
+PASS GET /api/people/999999999 -> 404
+PASS GET /api/applications -> 200
+PASS Listar solicitudes
+PASS GET /api/applications/100 -> 200
+PASS Consultar solicitud individual
+PASS Regla de solicitud monthlyIncome=0
+PASS Regla de solicitud monthlyIncome=1000000000
+PASS Regla de solicitud monthlyIncome=-0.01
+PASS Regla de solicitud monthlyIncome=1000000000.01
+PASS Regla de solicitud monthlyIncome=1.001
+PASS Regla de solicitud monthlyExpenses=0
+PASS Regla de solicitud monthlyExpenses=1000000000
+PASS Regla de solicitud monthlyExpenses=-1
+PASS Regla de solicitud monthlyExpenses=1000000001
+PASS Regla de solicitud monthlyExpenses=1.001
+PASS Regla de solicitud dependents=0
+PASS Regla de solicitud dependents=50
+PASS Regla de solicitud dependents=-1
+PASS Regla de solicitud dependents=51
+PASS Regla de solicitud requestedAmount=1
+PASS Regla de solicitud requestedAmount=10000000000
+PASS Regla de solicitud requestedAmount=0
+PASS Regla de solicitud requestedAmount=10000000001
+PASS Regla de solicitud requestedAmount=1.001
+PASS PUT /api/applications/100 -> 200
+PASS Actualizar datos financieros
+PASS PUT /api/applications/100 -> 400
+PASS Persona asociada y estado de solicitud son inmutables
+PASS GET /api/applications/100 -> 200
+PASS Rechazo de propiedades inmutables no modifica solicitud
+PASS Solicitud exige persona existente y rollback 404
+PASS DELETE /api/people/253 -> 409
+PASS DELETE /api/applications/100 -> 204
+PASS DELETE /api/applications/999999999 -> 404
+PASS GET /api/people/253 -> 200
+PASS Eliminar solicitud conserva persona
+PASS Se permite nueva solicitud luego de eliminar la anterior
+PASS Concurrencia identificación: exactamente un POST crea Person
+PASS Concurrencia identificación: los demás reciben 409
+PASS GET /api/people -> 200
+PASS Persistencia: una sola fila para tipo/documento concurrente
+PASS Concurrencia solicitud: exactamente una creación activa gana
+PASS Concurrencia solicitud: perdedoras reciben 409
+PASS GET /api/applications -> 200
+PASS Rollback concurrente no deja solicitudes extra
+PASS Preparar carrera FK
+PASS Carrera de integridad referencial termina en estado consistente
+PASS Crear persona para borrado masivo
+PASS Crear solicitud para borrado masivo
+PASS Crear persona para borrado masivo
+PASS Crear solicitud para borrado masivo
+PASS DELETE /api/applications -> 200
+PASS Borrado masivo informa cantidad
+PASS Borrado masivo conserva personas
+PASS GET /api/applications -> 200
+PASS Borrado masivo deja listado de solicitudes vacío
+PASS DELETE /api/people/265 -> 204
+PASS DELETE /api/people/266 -> 204
+PASS Crear Person para verificación de reinicio
+PASS Crear solicitud para verificación de reinicio
+MYSQL_API_VERIFICATION_PASSED checks=235 state=/tmp/credit-validation-mysql-verification.json

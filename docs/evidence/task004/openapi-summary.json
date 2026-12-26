@@ -1,0 +1,67 @@
+{
+  "title": "API de recepción de solicitudes de crédito",
+  "version": "1.0.0",
+  "operations": 15,
+  "paths": [
+    [
+      "DELETE",
+      "/api/applications"
+    ],
+    [
+      "DELETE",
+      "/api/applications/{id}"
+    ],
+    [
+      "DELETE",
+      "/api/people/{id}"
+    ],
+    [
+      "GET",
+      "/api/applications"
+    ],
+    [
+      "GET",
+      "/api/applications/{id}"
+    ],
+    [
+      "GET",
+      "/api/catalogs/departments"
+    ],
+    [
+      "GET",
+      "/api/catalogs/departments/{departmentCode}/municipalities"
+    ],
+    [
+      "GET",
+      "/api/catalogs/document-types"
+    ],
+    [
+      "GET",
+      "/api/catalogs/marital-statuses"
+    ],
+    [
+      "GET",
+      "/api/people"
+    ],
+    [
+      "GET",
+      "/api/people/{id}"
+    ],
+    [
+      "POST",
+      "/api/applications"
+    ],
+    [
+      "POST",
+      "/api/people"
+    ],
+    [
+      "PUT",
+      "/api/applications/{id}"
+    ],
+    [
+      "PUT",
+      "/api/people/{id}"
+    ]
+  ]
+}

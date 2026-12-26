@@ -1,0 +1,3 @@
+public_port_80=blocked
+public_port_3306=blocked
+public_port_8080=blocked

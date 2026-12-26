@@ -1,0 +1,53 @@
+{
+  "baseUrl": "http://127.0.0.1:18080",
+  "checkedAt": "2026-12-26T19:23:38.567Z",
+  "result": "passed",
+  "routes": [
+    {
+      "path": "/",
+      "status": 200,
+      "heading": "Información clara. Registro confiable.",
+      "viewportWidth": 1440,
+      "documentWidth": 1440
+    },
+    {
+      "path": "/register",
+      "status": 200,
+      "heading": "Crear un registro",
+      "viewportWidth": 1440,
+      "documentWidth": 1440
+    },
+    {
+      "path": "/records",
+      "status": 200,
+      "heading": "Registros",
+      "viewportWidth": 1440,
+      "documentWidth": 1440
+    },
+    {
+      "path": "/records/person/6",
+      "status": 200,
+      "heading": "Prueba AWS Ficticia"
+    },
+    {
+      "path": "/records/application/8",
+      "status": 200,
+      "heading": "Solicitud #8"
+    },
+    {
+      "path": "/register (360px)",
+      "status": 200,
+      "viewportWidth": 360,
+      "documentWidth": 360
+    }
+  ],
+  "pageErrors": [],
+  "screenshots": [
+    "home-1440px.png",
+    "register-1440px.png",
+    "register-360px.png",
+    "person-detail-1440px.png",
+    "application-detail-1440px.png"
+  ],
+  "cleanup": "passed"
+}

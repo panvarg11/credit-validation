@@ -1,0 +1,14 @@
+
+> credit-validation-frontend@1.0.0 build
+> vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 42 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.57 kB │ gzip:  0.36 kB
+dist/assets/index-BWGA8LZf.css  250.20 kB │ gzip: 35.82 kB
+dist/assets/index-Diircuzd.js   306.03 kB │ gzip: 93.50 kB
+
+✓ built in 245ms

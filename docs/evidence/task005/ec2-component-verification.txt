@@ -1,0 +1,42 @@
+host=<HOSTNAME_OMITIDO>
+os=Ubuntu 24.04
+java=openjdk version "21.0.13.1" 2026-11-17
+docker=Docker version 29.10.2, build 57d3ebd
+compose=5.8.1
+nginx=nginx version: nginx/1.24.0 (Ubuntu)
+
+services:
+active
+active
+active
+
+mysql:
+NAME                        IMAGE       COMMAND                  SERVICE   CREATED          STATUS                   PORTS
+credit-validation-mysql-1   mysql:8.4   "docker-entrypoint.s…"   mysql     21 minutes ago   Up 3 minutes (healthy)   127.0.0.1:3306->3306/tcp, 33060/tcp
+
+resources:
+               total        used        free      shared  buff/cache   available
+Mem:           1.9Gi       971Mi       173Mi       2.3Mi       961Mi       934Mi
+Swap:          1.0Gi       568Ki       1.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        19G  5.3G   14G  29% /
+NAME      TYPE  SIZE USED PRIO
+/swapfile file 1024M 568K   -1
+
+listeners:
+LISTEN 0      4096            127.0.0.1:3306      0.0.0.0:*    users:(("docker-proxy",pid=11168,fd=8))                                        
+LISTEN 0      511             127.0.0.1:80        0.0.0.0:*    users:(("nginx",pid=7210,fd=5),("nginx",pid=7209,fd=5),("nginx",pid=7208,fd=5))
+LISTEN 0      4096              0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=3186,fd=3),("systemd",pid=1,fd=178))                        
+LISTEN 0      100    [::ffff:127.0.0.1]:8080            *:*    users:(("java",pid=11349,fd=20))                                               
+LISTEN 0      4096                 [::]:22           [::]:*    users:(("sshd",pid=3186,fd=4),("systemd",pid=1,fd=179))                        
+
+http_checks:
+200 /
+200 /register
+200 /records
+200 /api/catalogs/departments
+200 /v3/api-docs
+departments=33
+api_operations=15
+remaining_people=0
+remaining_applications=0

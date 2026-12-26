@@ -1,0 +1,487 @@
+{
+  "info": {
+    "name": "Credit Validation API",
+    "description": "Flujos CRUD y validaciones. Los datos incluidos son ficticios.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "personId",
+      "value": "1"
+    },
+    {
+      "key": "applicationId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Consultar departamentos",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/catalogs/departments"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Catálogo de departamentos disponible', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().length).to.be.above(30); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultar municipios de Bogotá D.C.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/catalogs/departments/11/municipalities"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Municipios pertenecen al departamento 11', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().length).to.be.above(0); pm.response.json().forEach(item => pm.expect(item.departmentCode).to.eql('11')); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Excluir isla del catálogo de municipios",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/catalogs/departments/88/municipalities"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Solo expone localidades clasificadas Municipio', () => { pm.response.to.have.status(200); const codes = pm.response.json().map(item => item.code); pm.expect(codes).not.to.include('88001'); pm.expect(codes).to.include('88564'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultar estados civiles",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/catalogs/marital-statuses"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Incluye etiquetas en español', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().find(item => item.code === 'COMMON_LAW').label).to.eql('Unión libre'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultar tipos de documento",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/catalogs/document-types"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Solo tipos permitidos, sin TI', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().map(item => item.code).sort()).to.eql(['CC','CE','PAS','PPT']); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Crear persona ficticia",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"documentType\":\"PAS\",\"documentNumber\":\"demo12345\",\"firstName\":\"Ana María\",\"lastName\":\"Pérez Gómez\",\"birthDate\":\"1990-04-12\",\"address\":\"Calle 10 # 2-30\",\"departmentCode\":\"11\",\"municipalityCode\":\"11001\",\"maritalStatus\":\"SINGLE\",\"postalCode\":\"110111\"}"
+        },
+        "url": "{{baseUrl}}/api/people"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Persona creada y pasaporte normalizado', () => { pm.response.to.have.status(201); const body = pm.response.json(); pm.expect(body.documentNumber).to.eql('DEMO12345'); pm.collectionVariables.set('personId', body.id); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Listar personas",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/people"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Lista de personas', () => { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an('array'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultar persona por id",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/people/{{personId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Detalle de persona', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get('personId'))); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Actualizar persona",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"firstName\":\"Ana María\",\"lastName\":\"Pérez Gómez\",\"birthDate\":\"1990-04-12\",\"address\":\"Carrera 8 # 12-30\",\"departmentCode\":\"11\",\"municipalityCode\":\"11001\",\"maritalStatus\":\"MARRIED\",\"postalCode\":\"110111\"}"
+        },
+        "url": "{{baseUrl}}/api/people/{{personId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Persona actualizada', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().maritalStatus).to.eql('MARRIED'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rechazar cambio de identificación personal",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"documentType\":\"CC\",\"documentNumber\":\"12345678\",\"firstName\":\"Ana María\",\"lastName\":\"Pérez Gómez\",\"birthDate\":\"1990-04-12\",\"address\":\"Carrera 8 # 12-30\",\"departmentCode\":\"11\",\"municipalityCode\":\"11001\",\"maritalStatus\":\"SINGLE\"}"
+        },
+        "url": "{{baseUrl}}/api/people/{{personId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('La identificación es inmutable', () => { pm.response.to.have.status(400); pm.expect(pm.response.json().message).to.include('formato'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Crear solicitud; egresos superiores permitidos",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"personId\":{{personId}},\"monthlyIncome\":1000000,\"monthlyExpenses\":1200000,\"dependents\":1,\"requestedAmount\":5000000}"
+        },
+        "url": "{{baseUrl}}/api/applications"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Solicitud creada ACTIVE sin evaluar capacidad', () => { pm.response.to.have.status(201); const body = pm.response.json(); pm.expect(body.status).to.eql('ACTIVE'); pm.expect(body.monthlyExpenses).to.be.above(body.monthlyIncome); pm.collectionVariables.set('applicationId', body.id); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rechazar segunda solicitud activa",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"personId\":{{personId}},\"monthlyIncome\":1,\"monthlyExpenses\":1,\"dependents\":0,\"requestedAmount\":1}"
+        },
+        "url": "{{baseUrl}}/api/applications"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Una sola solicitud activa por persona', () => { pm.response.to.have.status(409); pm.expect(pm.response.json().message).to.include('activa'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Listar solicitudes",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/applications"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Lista de solicitudes', () => { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an('array'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultar solicitud por id",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/applications/{{applicationId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Detalle de solicitud y persona', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().person.id).to.eql(Number(pm.collectionVariables.get('personId'))); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Actualizar datos de solicitud",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"monthlyIncome\":2000000,\"monthlyExpenses\":2500000,\"dependents\":2,\"requestedAmount\":6000000}"
+        },
+        "url": "{{baseUrl}}/api/applications/{{applicationId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Datos financieros actualizados, estado sin cambios', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().status).to.eql('ACTIVE'); pm.expect(pm.response.json().dependents).to.eql(2); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rechazar cambio de persona y estado de solicitud",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"monthlyIncome\":2000000,\"monthlyExpenses\":2500000,\"dependents\":2,\"requestedAmount\":6000000,\"personId\":999999,\"status\":\"COMPLETED\"}"
+        },
+        "url": "{{baseUrl}}/api/applications/{{applicationId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Persona asociada y estado son inmutables', () => { pm.response.to.have.status(400); pm.expect(pm.response.json().message).to.include('formato'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rechazar monto solicitado negativo",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"monthlyIncome\":0,\"monthlyExpenses\":0,\"dependents\":0,\"requestedAmount\":-1}"
+        },
+        "url": "{{baseUrl}}/api/applications/{{applicationId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Validación de monto', () => { pm.response.to.have.status(400); pm.expect(pm.response.json().details.requestedAmount).to.include('mínimo'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Impedir eliminación de persona con solicitudes",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/people/{{personId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Integridad referencial preservada', () => { pm.response.to.have.status(409); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Eliminar solicitud individual",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/applications/{{applicationId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Solicitud eliminada y persona conservada', () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Crear segunda solicitud tras eliminación",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"personId\":{{personId}},\"monthlyIncome\":1000000,\"monthlyExpenses\":1000000,\"dependents\":0,\"requestedAmount\":1000000}"
+        },
+        "url": "{{baseUrl}}/api/applications"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Se permite una nueva solicitud tras eliminar la anterior', () => { pm.response.to.have.status(201); pm.collectionVariables.set('applicationId', pm.response.json().id); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Eliminar todas las solicitudes",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/applications"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Eliminación masiva con conteo', () => { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.have.property('deletedCount'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Eliminar persona sin solicitudes",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/people/{{personId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Persona eliminada', () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

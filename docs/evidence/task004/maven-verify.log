@@ -1,0 +1,119 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< co.edu.cun:credit-validation >--------------------
+[INFO] Building credit-validation 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ credit-validation ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ credit-validation ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ credit-validation ---
+[INFO] skip non existing resourceDirectory <LOCAL_WORKSPACE>/backend/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ credit-validation ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ credit-validation ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running co.edu.cun.creditvalidation.repository.ActiveApplicationConstraintTest
+12:59:23.645 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [co.edu.cun.creditvalidation.repository.ActiveApplicationConstraintTest]: ActiveApplicationConstraintTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+12:59:23.729 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration co.edu.cun.creditvalidation.CreditValidationApplication for test class co.edu.cun.creditvalidation.repository.ActiveApplicationConstraintTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.6)
+
+2026-12-26T12:59:24.005-05:00  INFO 88186 --- [credit-validation] [           main] .e.c.c.r.ActiveApplicationConstraintTest : Starting ActiveApplicationConstraintTest using Java 21.0.13.1 with PID 88186 (started by <LOCAL_USER> in <LOCAL_WORKSPACE>/backend)
+2026-12-26T12:59:24.006-05:00  INFO 88186 --- [credit-validation] [           main] .e.c.c.r.ActiveApplicationConstraintTest : No active profile set, falling back to 1 default profile: "default"
+2026-12-26T12:59:24.313-05:00  INFO 88186 --- [credit-validation] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-26T12:59:24.358-05:00  INFO 88186 --- [credit-validation] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 37 ms. Found 4 JPA repository interfaces.
+2026-12-26T12:59:24.400-05:00  INFO 88186 --- [credit-validation] [           main] beddedDataSourceBeanFactoryPostProcessor : Replacing 'dataSource' DataSource bean with embedded version
+2026-12-26T12:59:24.465-05:00  INFO 88186 --- [credit-validation] [           main] o.s.j.d.e.EmbeddedDatabaseFactory        : Starting embedded database: url='jdbc:h2:mem:5fc73380-d3f8-4348-b695-c23180e57d3f;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=false', username='sa'
+2026-12-26T12:59:24.634-05:00  INFO 88186 --- [credit-validation] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-26T12:59:24.678-05:00  INFO 88186 --- [credit-validation] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.29.Final
+2026-12-26T12:59:24.696-05:00  INFO 88186 --- [credit-validation] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-26T12:59:24.842-05:00  INFO 88186 --- [credit-validation] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-26T12:59:24.892-05:00  INFO 88186 --- [credit-validation] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseFactory$EmbeddedDataSourceProxy@36dafa24']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-26T12:59:25.404-05:00  INFO 88186 --- [credit-validation] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: create table credit_applications (id bigint generated by default as identity, active_person_id bigint, created_at timestamp(6) with time zone not null, dependents integer not null, monthly_expenses numeric(13,2) not null, monthly_income numeric(13,2) not null, requested_amount numeric(13,2) not null, status enum ('ACTIVE','COMPLETED') not null, person_id bigint not null, primary key (id), check ((status <> 'ACTIVE' OR (active_person_id IS NOT NULL AND active_person_id = person_id)) AND (status <> 'COMPLETED' OR active_person_id IS NULL)))
+Hibernate: create table departments (code varchar(2) not null, name varchar(100) not null, primary key (code))
+Hibernate: create table municipalities (code varchar(5) not null, division_type varchar(32), name varchar(120) not null, department_code varchar(2) not null, primary key (code))
+Hibernate: create table people (id bigint generated by default as identity, address varchar(200) not null, birth_date date not null, document_number varchar(20) not null, document_type enum ('CC','CE','PAS','PPT') not null, first_name varchar(100) not null, last_name varchar(100) not null, marital_status enum ('COMMON_LAW','DIVORCED','MARRIED','SEPARATED','SINGLE','WIDOWED') not null, postal_code varchar(6), department_code varchar(2) not null, municipality_code varchar(5) not null, primary key (id))
+Hibernate: create index idx_application_person on credit_applications (person_id)
+Hibernate: create index idx_application_created_at on credit_applications (created_at)
+Hibernate: alter table if exists credit_applications drop constraint if exists uk_active_application_person
+Hibernate: alter table if exists credit_applications add constraint uk_active_application_person unique (active_person_id)
+Hibernate: create index idx_person_municipality on people (municipality_code)
+Hibernate: alter table if exists people drop constraint if exists uk_person_document
+Hibernate: alter table if exists people add constraint uk_person_document unique (document_type, document_number)
+Hibernate: alter table if exists credit_applications add constraint FKamo3sdbhguou3nbnk622tkmr2 foreign key (person_id) references people
+Hibernate: alter table if exists municipalities add constraint FKstfbt0dglq7g788buh4xtsdda foreign key (department_code) references departments
+Hibernate: alter table if exists people add constraint FKpjnhd2qoojyg2fse5o2i2oa8q foreign key (department_code) references departments
+Hibernate: alter table if exists people add constraint FK3a49vtifhs8xqsclp1s767923 foreign key (municipality_code) references municipalities
+2026-12-26T12:59:25.449-05:00  INFO 88186 --- [credit-validation] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26T12:59:25.719-05:00  INFO 88186 --- [credit-validation] [           main] .e.c.c.r.ActiveApplicationConstraintTest : Started ActiveApplicationConstraintTest in 1.95 seconds (process running for 2.494)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (<LOCAL_HOME>/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.7/byte-buddy-agent-1.17.7.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Hibernate: select d1_0.code,d1_0.name from departments d1_0 where d1_0.code=?
+Hibernate: insert into departments (name,code) values (?,?)
+Hibernate: select m1_0.code,m1_0.department_code,m1_0.division_type,m1_0.name from municipalities m1_0 where m1_0.code=?
+Hibernate: insert into municipalities (department_code,division_type,name,code) values (?,?,?,?)
+Hibernate: insert into people (address,birth_date,department_code,document_number,document_type,first_name,last_name,marital_status,municipality_code,postal_code,id) values (?,?,?,?,?,?,?,?,?,?,default)
+Hibernate: select d1_0.code,d1_0.name from departments d1_0 where d1_0.code=?
+Hibernate: insert into departments (name,code) values (?,?)
+Hibernate: select m1_0.code,m1_0.department_code,m1_0.division_type,m1_0.name from municipalities m1_0 where m1_0.code=?
+Hibernate: insert into municipalities (department_code,division_type,name,code) values (?,?,?,?)
+Hibernate: insert into people (address,birth_date,department_code,document_number,document_type,first_name,last_name,marital_status,municipality_code,postal_code,id) values (?,?,?,?,?,?,?,?,?,?,default)
+Hibernate: insert into credit_applications (active_person_id,created_at,dependents,monthly_expenses,monthly_income,person_id,requested_amount,status,id) values (?,?,?,?,?,?,?,?,default)
+Hibernate: insert into credit_applications (active_person_id,created_at,dependents,monthly_expenses,monthly_income,person_id,requested_amount,status,id) values (?,?,?,?,?,?,?,?,default)
+2026-12-26T12:59:26.099-05:00  WARN 88186 --- [credit-validation] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 23505, SQLState: 23505
+2026-12-26T12:59:26.100-05:00 ERROR 88186 --- [credit-validation] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Unique index or primary key violation: "PUBLIC.UK_ACTIVE_APPLICATION_PERSON_INDEX_7 ON PUBLIC.CREDIT_APPLICATIONS(ACTIVE_PERSON_ID NULLS FIRST) VALUES ( /* 2 */ CAST(2 AS BIGINT) )"; SQL statement:
+insert into credit_applications (active_person_id,created_at,dependents,monthly_expenses,monthly_income,person_id,requested_amount,status,id) values (?,?,?,?,?,?,?,?,default) [23505-232]
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.553 s -- in co.edu.cun.creditvalidation.repository.ActiveApplicationConstraintTest
+[INFO] Running co.edu.cun.creditvalidation.service.ApplicationServiceTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.324 s -- in co.edu.cun.creditvalidation.service.ApplicationServiceTest
+[INFO] Running co.edu.cun.creditvalidation.validation.PersonValidatorTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in co.edu.cun.creditvalidation.validation.PersonValidatorTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ credit-validation ---
+[INFO] Building jar: <LOCAL_WORKSPACE>/backend/target/credit-validation-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.6:repackage (repackage) @ credit-validation ---
+[INFO] Replacing main artifact <LOCAL_WORKSPACE>/backend/target/credit-validation-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to <LOCAL_WORKSPACE>/backend/target/credit-validation-0.0.1-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.658 s
+[INFO] Finished at: 2026-12-26T12:59:27-05:00
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,255 @@
+{
+  "config": {
+    "argv": [
+      "<LOCAL_HOME>/.nvm/versions/node/v24.22.0/bin/node",
+      "<LOCAL_WORKSPACE>/frontend/node_modules/.bin/playwright",
+      "test",
+      "--grep-invert",
+      "E2E-025",
+      "--reporter=json"
+    ],
+    "configFile": "<LOCAL_WORKSPACE>/frontend/playwright.config.js",
+    "rootDir": "<LOCAL_WORKSPACE>/frontend/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "<LOCAL_WORKSPACE>/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "<LOCAL_WORKSPACE>/frontend/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "<LOCAL_WORKSPACE>/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "<LOCAL_WORKSPACE>/frontend/tests/e2e",
+        "snapshotDir": "<LOCAL_WORKSPACE>/frontend/tests/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "browserName": "chromium",
+          "channel": "chrome",
+          "headless": true,
+          "baseURL": "http://localhost:5173",
+          "trace": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run dev -- --host 127.0.0.1",
+      "url": "http://localhost:5173",
+      "reuseExistingServer": false,
+      "timeout": 30000,
+      "env": {
+        "VITE_API_PROXY_TARGET": "http://127.0.0.1:8080"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "regression.spec.js",
+      "file": "regression.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E2E-001..024: end-to-end funcional, errores, borrados y responsividad",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10817,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "E2E-001: inicio muestra contadores consultados dinámicamente",
+                      "duration": 275
+                    },
+                    {
+                      "title": "E2E-002: registra persona válida",
+                      "duration": 724
+                    },
+                    {
+                      "title": "E2E-003: identificación duplicada se rechaza y conserva entrada",
+                      "duration": 556
+                    },
+                    {
+                      "title": "E2E-004: registra solicitud creando persona nueva",
+                      "duration": 503
+                    },
+                    {
+                      "title": "E2E-005: registra solicitud vinculada a persona existente",
+                      "duration": 351
+                    },
+                    {
+                      "title": "E2E-006: segunda solicitud activa se rechaza por conflicto de negocio",
+                      "duration": 378
+                    },
+                    {
+                      "title": "E2E-007/008: listados dinámicos de personas y solicitudes",
+                      "duration": 226
+                    },
+                    {
+                      "title": "E2E-009/010: detalles de persona y solicitud",
+                      "duration": 166
+                    },
+                    {
+                      "title": "E2E-011: actualiza únicamente campos permitidos de persona",
+                      "duration": 461
+                    },
+                    {
+                      "title": "E2E-012/013: actualiza datos financieros y conserva identidad/estado inmutables",
+                      "duration": 441
+                    },
+                    {
+                      "title": "E2E-014: formulario rechaza datos personales inválidos",
+                      "duration": 522
+                    },
+                    {
+                      "title": "E2E-015: formulario rechaza datos financieros inválidos",
+                      "duration": 281
+                    },
+                    {
+                      "title": "E2E-016: selector municipal depende del departamento y limpia selección previa",
+                      "duration": 188
+                    },
+                    {
+                      "title": "E2E responsive: cuatro vistas a 360, 768 y 1440 px, incluida navegación y diálogos",
+                      "duration": 3892
+                    },
+                    {
+                      "title": "E2E-017: Backend impide eliminar persona asociada a solicitudes",
+                      "duration": 183
+                    },
+                    {
+                      "title": "E2E-018: elimina solicitud y conserva persona asociada",
+                      "duration": 271
+                    },
+                    {
+                      "title": "E2E-019: elimina persona sin solicitudes asociadas",
+                      "duration": 182
+                    },
+                    {
+                      "title": "E2E-020: cancelar eliminación masiva no modifica datos",
+                      "duration": 157
+                    },
+                    {
+                      "title": "E2E-021/022: confirma eliminación de todas las solicitudes y conserva personas",
+                      "duration": 183
+                    },
+                    {
+                      "title": "E2E-023: comprueba estados vacíos de personas y solicitudes",
+                      "duration": 263
+                    },
+                    {
+                      "title": "E2E-024: caída de conectividad muestra error español recuperable",
+                      "duration": 143
+                    },
+                    {
+                      "title": "Prepara registro ficticio para E2E-025 (persistencia tras reinicio)",
+                      "duration": 339
+                    }
+                  ],
+                  "startTime": "2026-12-26T17:58:31.135Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3fc0d7e29e853a8f9411-642699e2f8a64fbb2921",
+          "file": "regression.spec.js",
+          "line": 50,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-26T17:58:30.373Z",
+    "duration": 11766.6,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

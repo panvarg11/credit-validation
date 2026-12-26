@@ -1,0 +1,280 @@
+# Corporación Unificada Nacional de Educación Superior — CUN
+
+## Programa académico
+
+[Dato no proporcionado]  
+**Actividad:** ACA  
+**Proyecto:** Credit Validation  
+**Título:** Sistema web de validación de datos para solicitudes de crédito  
+**Estudiante:** Mario Pantoja Vargas  
+**Docente:** Pedro Daniel Ospina Arias  
+**Fecha de entrega:** 29 de diciembre de 2026
+
+---
+
+<div style="break-after: page;"></div>
+
+## Tabla de contenido
+
+1. [Introducción](#1-introducción)
+2. [Objetivos y alcance](#2-objetivos-y-alcance)
+3. [Arquitectura y tecnologías](#3-arquitectura-y-tecnologías)
+4. [Modelo de datos](#4-modelo-de-datos)
+5. [Frontend](#5-frontend)
+6. [Backend y API REST](#6-backend-y-api-rest)
+7. [Despliegue Cloud](#7-despliegue-cloud)
+8. [Justificación económica](#8-justificación-económica)
+9. [Aseguramiento de calidad](#9-aseguramiento-de-calidad)
+10. [Seguridad y limitaciones](#10-seguridad-y-limitaciones)
+11. [Matriz de cumplimiento académico](#11-matriz-de-cumplimiento-académico)
+12. [Conclusiones](#12-conclusiones)
+13. [Referencias](#13-referencias)
+
+<div style="break-after: page;"></div>
+
+## 1. Introducción
+
+Credit Validation es una aplicación web académica desarrollada para la actividad ACA de Ingeniería Web de la CUN. Su propósito es recibir, validar y almacenar información de personas naturales y de sus solicitudes de crédito. El trabajo integra una interfaz web, una API REST, persistencia relacional, pruebas automatizadas y despliegue en una instancia existente de Amazon Web Services.
+
+La aplicación organiza información de personas y solicitudes mediante operaciones CRUD. Las reglas de validación se aplican en la interfaz para orientar al usuario y en el backend como autoridad funcional. La información monetaria se trata como datos de entrada del formulario; el sistema no calcula indicadores ni toma decisiones crediticias.
+
+## 2. Objetivos y alcance
+
+### Objetivo general
+
+Construir y verificar una aplicación cliente-servidor que permita registrar personas, validar sus datos y gestionar solicitudes de crédito académicas con persistencia relacional.
+
+### Objetivos específicos
+
+- Implementar cuatro vistas web integradas dinámicamente con una API REST.
+- Implementar CRUD para `Person` y `CreditApplication`, con integridad referencial y validaciones aprobadas.
+- Persistir la información en MySQL y documentar el contrato REST con OpenAPI.
+- Verificar comportamiento unitario, HTTP, persistencia, concurrencia, navegador y responsive design.
+- Desplegar la solución en AWS EC2 existente y documentar acceso, red y costos indicativos.
+
+### Alcance funcional
+
+El sistema captura y almacena datos; no evalúa riesgo, capacidad de endeudamiento ni elegibilidad y no aprueba créditos. No contiene proceso de finalización administrativa. Se implementaron los campos y límites acordados en [reglas de negocio](../BUSINESS_RULES.md), incluida una sola solicitud activa por persona. El uso de datos reales está excluido.
+
+## 3. Arquitectura y tecnologías
+
+### Vista de componentes
+
+```mermaid
+flowchart LR
+  U[Usuario] --> SPA[React SPA: cuatro vistas]
+  SPA -->|Fetch / JSON| API[Controladores Spring MVC]
+  subgraph Backend
+    API --> DTO[DTO y Jakarta Validation]
+    DTO --> S[Servicios: reglas y transacciones]
+    S --> R[Repositorios Spring Data JPA]
+  end
+  R --> DB[(MySQL 8.4)]
+  API -. documentación .-> O[Swagger UI / OpenAPI]
+```
+
+La arquitectura es cliente-servidor desacoplada y el Backend es un monolito organizado en capas. React presenta rutas y formularios; los controladores definen el contrato HTTP; DTO y Bean Validation verifican entradas; los servicios normalizan datos y aplican reglas; repositorios JPA persisten las entidades en MySQL. Swagger UI expone el contrato generado.
+
+| Componente | Responsabilidad | Tecnologías principales |
+|---|---|---|
+| Presentación | Navegación, formularios, validación de experiencia de usuario, estados y errores | React 19, React Router, Bootstrap 5, Vite, Fetch |
+| API | DTOs, rutas, validación y respuestas estructuradas | Java 21, Spring Boot 3.5, Spring MVC, Jakarta Bean Validation |
+| Dominio/servicios | Normalización, reglas, transacciones y límites de operación | Java, servicios Spring |
+| Persistencia | Relaciones, unicidad e integridad | Spring Data JPA, Hibernate, MySQL 8.4 |
+| Contrato | Especificación de operaciones y modelos REST | springdoc, Swagger UI, OpenAPI |
+| Verificación | Unitarias, frontend, API, MySQL y navegador | JUnit 5, Mockito, Vitest, Testing Library, Newman, Playwright |
+
+La organización por carpetas y la vista técnica completa aparecen en [ARCHITECTURE.md](../ARCHITECTURE.md). El desarrollo se realizó por un único integrante: Mario Pantoja Vargas. No se atribuyen roles adicionales de equipo.
+
+## 4. Modelo de datos
+
+```mermaid
+erDiagram
+  PERSON ||--o{ CREDIT_APPLICATION : presenta
+  DEPARTMENT ||--o{ MUNICIPALITY : contiene
+  DEPARTMENT ||--o{ PERSON : residencia
+  MUNICIPALITY ||--o{ PERSON : residencia
+  PERSON {
+    bigint id PK
+    string document_type
+    string document_number
+    string first_name
+    string last_name
+    date birth_date
+    string address
+    string department_code FK
+    string municipality_code FK
+    string marital_status
+    string postal_code opcional
+  }
+  CREDIT_APPLICATION {
+    bigint id PK
+    bigint person_id FK
+    bigint active_person_id UK nullable
+    decimal monthly_income
+    decimal monthly_expenses
+    int dependents
+    decimal requested_amount
+    string status
+    instant created_at
+  }
+```
+
+`Person` guarda identificación y datos personales/de contacto. `CreditApplication` guarda datos financieros de la solicitud y referencia obligatoriamente a una persona. La relación es 1:N: una persona puede conservar solicitudes históricas y solo puede tener una `ACTIVE` a la vez. Department y Municipality sostienen los catálogos territoriales.
+
+El par `(document_type, document_number)` es único. La identificación se almacena como texto para conservar ceros iniciales. `credit_applications.person_id` es FK requerida. La unicidad de `active_person_id` y un `CHECK` aseguran el límite de solicitudes activas incluso bajo concurrencia; para solicitudes `COMPLETED`, la columna auxiliar debe ser nula. Los montos usan `DECIMAL(13,2)`/`BigDecimal`. La persona con solicitudes asociadas no puede eliminarse. Esquema, índices y relaciones se documentan en [DATA_MODEL.md](../DATA_MODEL.md).
+
+## 5. Frontend
+
+La SPA tiene cuatro vistas funcionales:
+
+1. **Inicio:** resumen y acceso a flujos principales con datos consultados en API.
+2. **Registro:** creación de persona y solicitud, con soporte para persona nueva o existente.
+3. **Listado:** consulta de personas y solicitudes persistidas.
+4. **Detalle:** lectura y edición de datos permitidos y eliminación con confirmación.
+
+El cliente carga catálogos desde el Backend, usa Fetch con rutas API y muestra errores funcionales estructurados. Valida campos requeridos, formatos y rangos para guiar al usuario; las reglas críticas vuelven a validarse en el servidor. Las actualizaciones conservan inmutables la identidad de la persona y la asociación/estado de la solicitud donde así lo define el contrato.
+
+La regresión responsive midió 360, 768 y 1440 px, con ausencia de overflow horizontal en los escenarios verificados. Las imágenes siguientes proceden de capturas reales del proyecto y usan datos sintéticos.
+
+| Inicio, 1440 px | Registro, 360 px |
+|---|---|
+| ![Inicio en navegador, 1440 px](../evidence/task005/home-1440px.png) | ![Registro en navegador, 360 px](../evidence/task005/register-360px.png) |
+
+| Listado, móvil | Detalle de solicitud, escritorio |
+|---|---|
+| ![Listado responsive](../evidence/task003/records-mobile.png) | ![Detalle de solicitud, 1440 px](../evidence/task005/application-detail-1440px.png) |
+
+## 6. Backend y API REST
+
+El Backend usa una arquitectura en capas. Los controladores reciben y responden DTOs; Jakarta Bean Validation y validadores de dominio rechazan entradas inválidas; servicios normalizan datos, comprueban reglas y límites transaccionales; repositorios Spring Data JPA realizan persistencia. MySQL garantiza claves, unicidad y relaciones. Un manejador central presenta respuestas de error estructuradas en español para validación, ausencia de recursos y conflictos.
+
+Las reglas comprenden edad de 18 a 120 años, formatos genéricos de identificación, nombres y direcciones, catálogos territoriales y civiles, código postal opcional, límites monetarios/dependientes y unicidad de solicitudes activas. No se rechaza una solicitud porque sus egresos superen sus ingresos: hacerlo implicaría evaluación económica fuera del alcance.
+
+### Operaciones REST
+
+| # | Método | Ruta | Descripción |
+|---:|---|---|---|
+| 1 | GET | `/api/people/{id}` | Consultar persona |
+| 2 | PUT | `/api/people/{id}` | Actualizar persona |
+| 3 | DELETE | `/api/people/{id}` | Eliminar persona sin solicitudes asociadas |
+| 4 | GET | `/api/applications/{id}` | Consultar solicitud |
+| 5 | PUT | `/api/applications/{id}` | Actualizar campos editables de solicitud |
+| 6 | DELETE | `/api/applications/{id}` | Eliminar solicitud |
+| 7 | GET | `/api/people` | Listar personas |
+| 8 | POST | `/api/people` | Crear persona |
+| 9 | GET | `/api/applications` | Listar solicitudes |
+| 10 | POST | `/api/applications` | Crear solicitud activa |
+| 11 | DELETE | `/api/applications` | Eliminar todas las solicitudes |
+| 12 | GET | `/api/catalogs/marital-statuses` | Consultar estados civiles |
+| 13 | GET | `/api/catalogs/document-types` | Consultar tipos académicos de identificación |
+| 14 | GET | `/api/catalogs/departments` | Consultar departamentos |
+| 15 | GET | `/api/catalogs/departments/{departmentCode}/municipalities` | Consultar municipios del departamento |
+
+Swagger UI está disponible en `/swagger-ui.html` y OpenAPI JSON en `/v3/api-docs`. El contrato capturado y resumen verificable están en [evidence/task004](../evidence/task004/README.md).
+
+## 7. Despliegue Cloud
+
+La implementación desplegada usa AWS EC2 en `us-east-1` (N. Virginia): Ubuntu Server 24.04 LTS, `t3.small` con 2 vCPU y 2 GiB RAM, volumen raíz gp3 cifrado de 20 GiB y créditos CPU Standard. No se crearon recursos AWS adicionales. El swap persistente de 1 GiB reside en el disco existente.
+
+Nginx sirve el build estático del Frontend y enruta `/api` a Spring Boot. El Backend se administra como servicio systemd. MySQL 8.4 corre en Docker Compose con volumen persistente. Nginx, Spring y MySQL escuchan exclusivamente en loopback. Desde el cliente se verificaron bloqueados los puertos públicos 80, 3306 y 8080. El navegador local accede por un túnel SSH al puerto `127.0.0.1:18080`. El usuario confirmó personalmente que puede usar la aplicación con ese flujo.
+
+```mermaid
+flowchart LR
+  C[Navegador local :18080] --> T[Túnel SSH]
+  T --> N[Nginx remoto :80]
+  N --> F[React estático]
+  N --> S[Spring Boot :8080 / systemd]
+  S --> M[(MySQL :3306 / Docker Compose)]
+```
+
+La evidencia incluye verificación de servicios, puertos, Newman en AWS, cuatro rutas en navegador y lectura de registros después de reiniciar MySQL y el servicio Spring. El usuario retira los datos sintéticos al finalizar las verificaciones. La configuración y comandos se encuentran en [DEPLOYMENT.md](../DEPLOYMENT.md) y [evidence/task005](../evidence/task005/README.md).
+
+## 8. Justificación económica
+
+El usuario reportó el 26 de diciembre de 2026: AWS Free Plan activo, créditos iniciales y disponibles de USD 100.00, vencimiento del Plan el 26 de junio de 2027, vencimiento de créditos promocionales el 26 de diciembre de 2027, periodo de facturación diciembre de 2026, Estimated grand total USD 0.00 y mensaje “No data”. Esta información de cuenta no se verificó de forma independiente en la consola.
+
+La facturación estimada observada, el consumo real de la infraestructura y la cobertura por créditos son conceptos separados. La interfaz USD 0.00/“No data” no prueba que los recursos consumieran cero. No se obtuvo un reporte real de uso ni el detalle de créditos aplicados. AWS no se presenta como gratuito indefinidamente.
+
+| Recurso | Tarifa pública usada | Cálculo mensual aproximado |
+|---|---:|---:|
+| EC2 t3.small | USD 0.0208/h | 730 × 0.0208 = USD 15.184 |
+| EBS gp3 | USD 0.08/GiB-mes | 20 × 0.08 = USD 1.60 |
+| IPv4 pública | USD 0.005/h | 730 × 0.005 = USD 3.65 |
+| **Total indicativo bruto** | | **USD 20.434 ≈ USD 20.43/mes** |
+
+La base no agrega tráfico ni impuestos. El costo real depende de actividad facturable, créditos y condiciones de cuenta. La justificación y fuentes oficiales están en [CLOUD_COSTS.md](../CLOUD_COSTS.md).
+
+## 9. Aseguramiento de calidad
+
+La estrategia combinó pruebas unitarias, validación HTTP contra MySQL, integridad y concurrencia, contrato Postman/Newman, automatización E2E y revisión responsive. Se usaron registros ficticios y se conservaron evidencias de ejecución.
+
+| Nivel | Resultado documentado |
+|---|---|
+| Maven/JUnit/Mockito | 11 pruebas aprobadas, cero fallos/errores. |
+| Vitest/Testing Library | 26 pruebas aprobadas en tres archivos. |
+| MySQL real | 235 comprobaciones API, regla, integridad/concurrencia aprobadas; persistencia leída tras reinicios. |
+| Postman/Newman | 22 peticiones, 22 aserciones, cero fallos. |
+| Playwright/Chrome | E2E-001..024 y E2E-025 posterior al reinicio: 25 escenarios únicos. |
+| Responsive | 360, 768 y 1440 px; sin overflow horizontal en flujos comprobados. |
+| Calidad estática/build | ESLint y build Vite concluidos; auditoría npm reportó cero vulnerabilidades en la ejecución documentada. |
+| AWS | Newman y Chrome contra el despliegue; servicios activos, red loopback y persistencia verificadas. |
+
+La prueba de concurrencia de solicitudes activas observó una creación exitosa y once conflictos entre doce solicitudes simultáneas. QA cerró observaciones de lint y corrigió listeners locales que inicialmente estaban abiertos a todas las interfaces. No quedaron defectos críticos o altos abiertos en la auditoría reportada. Las distintas ejecuciones de una suite no se suman como pruebas nuevas. La matriz completa está en [QA_REPORT.md](../QA_REPORT.md); el índice por artefacto en [evidence/README.md](../evidence/README.md).
+
+## 10. Seguridad y limitaciones
+
+- **Autenticación y autorización:** no implementadas de forma deliberada por el alcance aprobado. No existen usuarios, roles ni permisos.
+- **Desviación académica 401/403:** la API no produce 401/403 por identidad o autorización. La respuesta 403 de CORS a un origen no permitido no representa control de acceso. Los errores funcionales implementados y probados incluyen 400, 404 y 409. Esta diferencia se declara para revisión de la rúbrica.
+- **Acceso Cloud:** los listeners de aplicación están en loopback y el acceso demostrado usa SSH. El túnel es una restricción de acceso de red para esta demo, no una capa de autenticación de aplicación.
+- **Datos:** pruebas y demostraciones usan datos ficticios. La ausencia de autenticación impide presentar la solución como apta para información personal o financiera real.
+- **DIVIPOLA:** la API publica 1.103 registros tipo Municipio y excluye 18 áreas no municipalizadas y una isla, según la delimitación académica aprobada. No es una conclusión sobre residencia legal en esas áreas.
+- **Economía:** la continuidad del despliegue depende de las condiciones y saldo de créditos Free Plan; puede tener costos fuera de cobertura.
+- **Operación:** la demo requiere acceso SSH y un túnel local. El docente no accederá directamente a EC2.
+
+No se encontraron claves privadas, tokens AWS ni contraseñas de EC2 en el conjunto publicable. Los scripts requieren host y clave por variables locales; la configuración local no se versiona. Identificadores de instancia e IP pública se retiraron de copias publicables de documentación. Se conservaron copias originales localmente en un directorio excluido por `.gitignore`.
+
+## 11. Matriz de cumplimiento académico
+
+La matriz refleja entregables comprobables y riesgos; no constituye nota otorgada por el docente.
+
+| Criterio de rúbrica | Puntaje máximo | Evidencia / ubicación | Estado | Observación o riesgo |
+|---|---:|---|---|---|
+| Frontend | 20 | Cuatro vistas, capturas y 26 Vitest; `evidence/task003`, `task004/responsive`, `QA_REPORT.md` | Implementado y verificado | Demostración audiovisual todavía pendiente. |
+| Backend | 20 | 15 operaciones OpenAPI, Maven 11, MySQL 235, Newman 22; `task004/` | Implementado y verificado | Desviación de autenticación/401/403 permanece explícita. |
+| Cloud | 20 | EC2, Nginx, systemd, Compose, SSH, puertos y persistencia; `DEPLOYMENT.md`, `evidence/task005/` | Implementado y verificado | Evidencias administrativas de Billing no adjuntas; capturas de consola pendientes. |
+| QA | 15 | Maven, Vitest, MySQL, Newman, 25 E2E, responsive y seguridad; `QA_REPORT.md` | Implementado y verificado | Resultados se sustentan en artefactos existentes, no en repetición para este informe. |
+| Video | 15 | Guion y checklist en `docs/delivery/` | Pendiente de grabación/publicación | Deben aparecer los integrantes; único integrante: Mario Pantoja Vargas. Publicar público o no listado y verificar URL por separado. |
+| Documentación | 10 | README, documentación técnica, este informe Markdown/PDF, evidencias | Entregables documentales preparados | Falta verificación/publicación final en GitHub porque el estado remoto no pudo consultarse. |
+
+## 12. Conclusiones
+
+El resultado integra cuatro vistas con una API de 15 operaciones y dos entidades principales relacionadas. Las restricciones de identificación, integridad referencial y solicitud activa quedan respaldadas en reglas de servicio y base de datos. Las evidencias reportan 11 pruebas Maven, 26 Vitest, 235 comprobaciones contra MySQL, 22 aserciones Newman y 25 escenarios E2E únicos, además de verificaciones de persistencia y responsive design.
+
+El despliegue AWS fue comprobado mediante SSH y navegador por el usuario. La topología limita los servicios de aplicación a loopback y conserva la base mediante almacenamiento persistente. Su costo no es cero por definición: una estimación bruta de capacidad continua es aproximadamente USD 20.43 mensuales antes de cobertura, tráfico e impuestos, mientras que los datos de Billing disponibles son únicamente los valores reportados de una pantalla y no una medición de consumo independiente.
+
+El producto cumple el propósito académico de recepción, validación y almacenamiento. No se debe interpretar como motor de crédito ni sistema listo para producción: carece de autenticación/autorización, depende del acceso SSH para la demostración y aplica una limitación territorial deliberada. El video de sustentación y la confirmación del repositorio remoto siguen siendo acciones posteriores a la preparación de los entregables.
+
+## 13. Referencias
+
+1. Corporación Unificada Nacional de Educación Superior. Requisitos, reglas y documentación de proyecto Credit Validation. [Repositorio del proyecto](https://github.com/panvarg11/credit-validation).
+2. DANE. [DIVIPOLA — municipios y áreas no municipalizadas](https://geoportal.dane.gov.co/descargas/divipola/DIVIPOLA_Municipios.xlsx), edición de octubre de 2026 referenciada por el proyecto.
+3. Oracle. [Java SE Documentation](https://docs.oracle.com/en/java/javase/21/).
+4. VMware Tanzu. [Spring Boot Reference Documentation](https://docs.spring.io/spring-boot/3.5/reference/).
+5. React. [Documentación oficial](https://react.dev/).
+6. Vite. [Documentación oficial](https://vite.dev/guide/).
+7. Bootstrap. [Documentación oficial](https://getbootstrap.com/docs/5.3/).
+8. MySQL. [MySQL 8.4 Reference Manual](https://dev.mysql.com/doc/refman/8.4/en/).
+9. OpenAPI Initiative. [OpenAPI Specification](https://spec.openapis.org/oas/latest.html).
+10. AWS. [Precios de T3 para us-east-1](https://docs.aws.amazon.com/prescriptive-guidance/latest/optimize-costs-microsoft-workloads/right-size-selection.html), [EBS Pricing](https://aws.amazon.com/ebs/pricing/) y [VPC Pricing](https://aws.amazon.com/vpc/pricing/).
+11. AWS Billing. [Créditos del Free Plan](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans-activities.html).
+12. JUnit. [User Guide](https://junit.org/junit5/docs/current/user-guide/); [Vitest](https://vitest.dev/guide/); [Playwright](https://playwright.dev/docs/intro); [Newman](https://learning.postman.com/docs/collections/using-newman-cli/command-line-integration-with-newman/).
+
+### Enlaces del proyecto
+
+- Repositorio: [GitHub — panvarg11/credit-validation](https://github.com/panvarg11/credit-validation).
+- Documentación REST: Swagger UI en `/swagger-ui.html` y OpenAPI JSON en `/v3/api-docs` mediante el túnel; [contrato OpenAPI capturado](../evidence/task004/openapi.json).
+- Colección Postman: [credit-validation.postman_collection.json](../../backend/postman/credit-validation.postman_collection.json).
+- Evidencias: [índice de archivos y resultados](../evidence/README.md).
+- La sustentación se gestiona como entregable independiente. El guion y checklist están en `docs/delivery/`; este informe no incorpora la URL del video.
+

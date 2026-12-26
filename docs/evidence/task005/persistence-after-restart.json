@@ -1,0 +1,23 @@
+ Container credit-validation-mysql-1 Restarting 
+ Container credit-validation-mysql-1 Started 
+ Container credit-validation-mysql-1 Running 
+ Container credit-validation-mysql-1 Waiting 
+ Container credit-validation-mysql-1 Healthy 
+{
+  "result": "passed",
+  "restart": [
+    "mysql Docker container",
+    "credit-validation.service"
+  ],
+  "records": {
+    "person": {
+      "id": 5,
+      "httpAfterRestart": 200
+    },
+    "application": {
+      "id": 7,
+      "httpAfterRestart": 200
+    }
+  },
+  "cleanup": "passed"
+}

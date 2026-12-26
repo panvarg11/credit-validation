@@ -1,0 +1,18 @@
+flowchart LR
+  U[Usuario en navegador] -->|HTML, CSS, JavaScript| SPA[Frontend SPA React]
+  subgraph CLIENT["Cliente desacoplado: Vite sirve el cliente en desarrollo"]
+    SPA --> ROUTER[React Router: cuatro rutas]
+    SPA --> UI[Bootstrap 5 + componentes]
+    SPA --> HTTP[Fetch API: servicios y errores]
+    VITE[Vite Dev Server / proxy]
+  end
+  HTTP -->|HTTP JSON, API REST| API[Controladores Spring MVC]
+  subgraph BACKEND["Monolito Spring Boot 3.5.6 / Java 21"]
+    API --> DTO[DTO + Jakarta Bean Validation]
+    DTO --> SERVICE[Servicios: reglas y transacciones]
+    SERVICE --> CATALOG[Servicio de catálogos DIVIPOLA]
+    SERVICE --> REPO[Repositorios Spring Data JPA]
+  end
+  REPO -->|SQL parametrizado por ORM| DB[(MySQL 8.4)]
+  API -. contrato .-> DOC[Swagger UI / OpenAPI]
+  VITE -. proxy /api .-> API

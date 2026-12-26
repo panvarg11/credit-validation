@@ -1,0 +1,39 @@
+erDiagram
+  PERSON ||--o{ CREDIT_APPLICATION : submits
+  DEPARTMENT ||--o{ MUNICIPALITY : contains
+  DEPARTMENT ||--o{ PERSON : residence
+  MUNICIPALITY ||--o{ PERSON : residence
+  PERSON {
+    bigint id PK
+    string document_type
+    string document_number
+    string first_name
+    string last_name
+    date birth_date
+    string address
+    string department_code FK
+    string municipality_code FK
+    string marital_status
+    string postal_code "optional"
+  }
+  DEPARTMENT {
+    string code PK
+    string name
+  }
+  MUNICIPALITY {
+    string code PK
+    string name
+    string division_type
+    string department_code FK
+  }
+  CREDIT_APPLICATION {
+    bigint id PK
+    bigint person_id FK
+    bigint active_person_id UK "nullable; only ACTIVE"
+    decimal monthly_income
+    decimal monthly_expenses
+    int dependents
+    decimal requested_amount
+    string status
+    instant created_at
+  }

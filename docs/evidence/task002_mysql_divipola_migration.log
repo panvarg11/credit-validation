@@ -1,0 +1,10 @@
+TASK-002-FIX-002 DIVIPOLA migration verification
+Database: cv_task002_verify_3 (isolated MySQL 8.4.13 schema containing the prior 1,122-row catalog)
+Operation: started the updated Backend against the existing schema; Hibernate added division_type and CatalogInitializer synchronized classifications. No rows or volumes were deleted.
+
+Read-only API verification:
+PASS departments=33 exposed_municipalities=1103 bogota=present excluded_island=hidden
+
+Read-only MySQL query:
+SELECT COUNT(*), SUM(division_type='Municipio'), SUM(division_type='Área no municipalizada'), SUM(division_type='Isla') FROM municipalities;
+Result: 1122  1103  18  1

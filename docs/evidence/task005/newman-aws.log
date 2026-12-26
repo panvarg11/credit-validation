@@ -1,0 +1,113 @@
+(node:138462) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+Credit Validation API
+
+→ Consultar departamentos
+  GET http://127.0.0.1:18080/api/catalogs/departments [200 OK, 1.36kB, 159ms]
+  ✓  Catálogo de departamentos disponible
+
+→ Consultar municipios de Bogotá D.C.
+  GET http://127.0.0.1:18080/api/catalogs/departments/11/municipalities [200 OK, 307B, 94ms]
+  ✓  Municipios pertenecen al departamento 11
+
+→ Excluir isla del catálogo de municipios
+  GET http://127.0.0.1:18080/api/catalogs/departments/88/municipalities [200 OK, 305B, 76ms]
+  ✓  Solo expone localidades clasificadas Municipio
+
+→ Consultar estados civiles
+  GET http://127.0.0.1:18080/api/catalogs/marital-statuses [200 OK, 488B, 178ms]
+  ✓  Incluye etiquetas en español
+
+→ Consultar tipos de documento
+  GET http://127.0.0.1:18080/api/catalogs/document-types [200 OK, 433B, 71ms]
+  ✓  Solo tipos permitidos, sin TI
+
+→ Crear persona ficticia
+  POST http://127.0.0.1:18080/api/people [201 Created, 601B, 278ms]
+  ✓  Persona creada y pasaporte normalizado
+
+→ Listar personas
+  GET http://127.0.0.1:18080/api/people [200 OK, 573B, 194ms]
+  ✓  Lista de personas
+
+→ Consultar persona por id
+  GET http://127.0.0.1:18080/api/people/1 [200 OK, 571B, 81ms]
+  ✓  Detalle de persona
+
+→ Actualizar persona
+  PUT http://127.0.0.1:18080/api/people/1 [200 OK, 574B, 126ms]
+  ✓  Persona actualizada
+
+→ Rechazar cambio de identificación personal
+  PUT http://127.0.0.1:18080/api/people/1 [400 Bad Request, 400B, 189ms]
+  ✓  La identificación es inmutable
+
+→ Crear solicitud; egresos superiores permitidos
+  POST http://127.0.0.1:18080/api/applications [201 Created, 782B, 126ms]
+  ✓  Solicitud creada ACTIVE sin evaluar capacidad
+
+→ Rechazar segunda solicitud activa
+  POST http://127.0.0.1:18080/api/applications [409 Conflict, 394B, 201ms]
+  ✓  Una sola solicitud activa por persona
+
+→ Listar solicitudes
+  GET http://127.0.0.1:18080/api/applications [200 OK, 754B, 81ms]
+  ✓  Lista de solicitudes
+
+→ Consultar solicitud por id
+  GET http://127.0.0.1:18080/api/applications/1 [200 OK, 752B, 184ms]
+  ✓  Detalle de solicitud y persona
+
+→ Actualizar datos de solicitud
+  PUT http://127.0.0.1:18080/api/applications/1 [200 OK, 743B, 103ms]
+  ✓  Datos financieros actualizados, estado sin cambios
+
+→ Rechazar cambio de persona y estado de solicitud
+  PUT http://127.0.0.1:18080/api/applications/1 [400 Bad Request, 400B, 72ms]
+  ✓  Persona asociada y estado son inmutables
+
+→ Rechazar monto solicitado negativo
+  PUT http://127.0.0.1:18080/api/applications/1 [400 Bad Request, 443B, 78ms]
+  ✓  Validación de monto
+
+→ Impedir eliminación de persona con solicitudes
+  DELETE http://127.0.0.1:18080/api/people/1 [409 Conflict, 409B, 84ms]
+  ✓  Integridad referencial preservada
+
+→ Eliminar solicitud individual
+  DELETE http://127.0.0.1:18080/api/applications/1 [204 No Content, 192B, 85ms]
+  ✓  Solicitud eliminada y persona conservada
+
+→ Crear segunda solicitud tras eliminación
+  POST http://127.0.0.1:18080/api/applications [201 Created, 782B, 82ms]
+  ✓  Se permite una nueva solicitud tras eliminar la anterior
+
+→ Eliminar todas las solicitudes
+  DELETE http://127.0.0.1:18080/api/applications [200 OK, 262B, 208ms]
+  ✓  Eliminación masiva con conteo
+
+→ Eliminar persona sin solicitudes
+  DELETE http://127.0.0.1:18080/api/people/1 [204 No Content, 192B, 83ms]
+  ✓  Persona eliminada
+
+┌─────────────────────────┬────────────────────┬───────────────────┐
+│                         │           executed │            failed │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│              iterations │                  1 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│                requests │                 22 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│            test-scripts │                 22 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│      prerequest-scripts │                  0 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│              assertions │                 22 │                 0 │
+├─────────────────────────┴────────────────────┴───────────────────┤
+│ total run duration: 3s                                           │
+├──────────────────────────────────────────────────────────────────┤
+│ total data received: 6.31kB (approx)                             │
+├──────────────────────────────────────────────────────────────────┤
+│ average response time: 128ms [min: 71ms, max: 278ms, s.d.: 58ms] │
+└──────────────────────────────────────────────────────────────────┘
