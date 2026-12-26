@@ -27,6 +27,7 @@ Evidencias de ejecuciones reales entre TASK-002 y TASK-005. Las pruebas usaron d
 - [TASK-004: auditoría integral QA](task004/README.md)
 - [TASK-005: despliegue AWS](task005/README.md)
 - [TASK-006-FIX-001: verificaciones locales previas a Git](task006/LOCAL_VERIFICATION.md)
+- [TASK-006-FIX-001: estado de publicación GitHub](task006/GITHUB_PUBLICATION.md)
 
 ## Conteos consolidados
 

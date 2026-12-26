@@ -12,12 +12,12 @@
 | Guion de video ≤5 min | Preparado | `docs/delivery/VIDEO_SCRIPT.md` |
 | Checklist de grabación | Preparado | `docs/delivery/VIDEO_CHECKLIST.md` |
 | Matriz académica y riesgos | Preparada; sin calificación docente | `docs/ACA_REQUIREMENTS.md`, informe §11 |
-| Git local | Bloqueado para publicación segura | Rama `master` sin commits, sin remoto configurado |
-| Repositorio GitHub | Estado remoto no verificable desde el entorno | DNS no resolvió `github.com`; no se intentó push/force push |
+| Git local | Preparado | Rama `main`, commit raíz local `9835bfa`; documentación de publicación pendiente de commit |
+| Repositorio GitHub | Push pendiente por autenticación | `ls-remote` HTTPS salió 0 sin refs; push no pudo leer Username y SSH agent rechazó firma |
 | Video | Pendiente de intervención del estudiante | Grabar, publicar público/no listado y entregar enlace |
 | Programa académico | Dato no proporcionado | No se infiere a partir de la asignatura; figura como pendiente en portada |
 | Informe enlazado a YouTube | No aplica por instrucción definitiva | El PDF y Markdown no incluyen enlace ni placeholder de YouTube |
 
 ## Criterio para cerrar TASK-006
 
-Mantener `IN PROGRESS` hasta confirmar remotamente ramas/contenido y completar una publicación segura sin sobrescritura, verificar el commit de referencia publicado y completar grabación/publicación del video. Las capturas administrativas se identifican como pendientes de suministro y anonimización; no se inventan ni se consideran condición para el PDF. El informe PDF no depende de la publicación del video.
+Mantener `IN PROGRESS` hasta habilitar autenticación, publicar y verificar el commit local en `main` y completar grabación/publicación del video. El remoto ya se confirmó vacío antes del intento fallido. Las capturas administrativas se identifican como pendientes de suministro y anonimización; no se inventan ni se consideran condición para el PDF. El informe PDF no depende de la publicación del video.

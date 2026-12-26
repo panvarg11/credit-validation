@@ -245,7 +245,7 @@ La matriz refleja entregables comprobables y riesgos; no constituye nota otorgad
 | Cloud | 20 | EC2, Nginx, systemd, Compose, SSH, puertos y persistencia; `DEPLOYMENT.md`, `evidence/task005/` | Implementado y verificado | Evidencias administrativas de Billing no adjuntas; capturas de consola pendientes. |
 | QA | 15 | Maven, Vitest, MySQL, Newman, 25 E2E, responsive y seguridad; `QA_REPORT.md` | Implementado y verificado | Resultados se sustentan en artefactos existentes, no en repetición para este informe. |
 | Video | 15 | Guion y checklist en `docs/delivery/` | Pendiente de grabación/publicación | Deben aparecer los integrantes; único integrante: Mario Pantoja Vargas. Publicar público o no listado y verificar URL por separado. |
-| Documentación | 10 | README, documentación técnica, este informe Markdown/PDF, evidencias | Entregables documentales preparados | Falta verificación/publicación final en GitHub porque el estado remoto no pudo consultarse. |
+| Documentación | 10 | README, documentación técnica, este informe Markdown/PDF, evidencias | Entregables documentales preparados | El remoto se verificó vacío y existe el commit local; la publicación espera autenticación GitHub de escritura. |
 
 ## 12. Conclusiones
 
@@ -253,7 +253,7 @@ El resultado integra cuatro vistas con una API de 15 operaciones y dos entidades
 
 El despliegue AWS fue comprobado mediante SSH y navegador por el usuario. La topología limita los servicios de aplicación a loopback y conserva la base mediante almacenamiento persistente. Su costo no es cero por definición: una estimación bruta de capacidad continua es aproximadamente USD 20.43 mensuales antes de cobertura, tráfico e impuestos, mientras que los datos de Billing disponibles son únicamente los valores reportados de una pantalla y no una medición de consumo independiente.
 
-El producto cumple el propósito académico de recepción, validación y almacenamiento. No se debe interpretar como motor de crédito ni sistema listo para producción: carece de autenticación/autorización, depende del acceso SSH para la demostración y aplica una limitación territorial deliberada. El video de sustentación y la confirmación del repositorio remoto siguen siendo acciones posteriores a la preparación de los entregables.
+El producto cumple el propósito académico de recepción, validación y almacenamiento. No se debe interpretar como motor de crédito ni sistema listo para producción: carece de autenticación/autorización, depende del acceso SSH para la demostración y aplica una limitación territorial deliberada. El video de sustentación está pendiente y el commit local aún requiere autenticación para publicarse en el remoto verificado como vacío.
 
 ## 13. Referencias
 

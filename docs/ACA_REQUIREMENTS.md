@@ -21,7 +21,7 @@ Estado técnico y de evidencia al 26 de diciembre de 2026; actualización docume
 | 13 | Autenticación/autorización (401/403) | [`QA_REPORT.md`](QA_REPORT.md), sondeos de seguridad | Desviación explícita | No implementadas por exclusión aprobada de alcance. CORS 403 no cuenta como autorización. |
 | 14 | Despliegue Cloud | [`DEPLOYMENT.md`](DEPLOYMENT.md), `evidence/task005/` | Implementado/verificado | AWS EC2 existente; usuario verificó navegador por túnel SSH. |
 | 15 | Conectividad y justificación económica | [`CLOUD_COSTS.md`](CLOUD_COSTS.md) | Verificado con limitación | Estimación bruta USD 20.43/mes. Billing privado solo fue reportado por usuario; falta captura administrativa anonimizada para corroboración documental. |
-| 16 | Repositorio Git y trazabilidad remota | Git local/estado de remoto | Bloqueado parcialmente | Git local está en `master` sin commits/remoto; GitHub no se pudo consultar por fallo DNS. No se publicaron commits. |
+| 16 | Repositorio Git y trazabilidad remota | [`evidence/task006/GITHUB_PUBLICATION.md`](evidence/task006/GITHUB_PUBLICATION.md) | Bloqueado parcialmente | Rama local `main` y commit raíz `9835bfa`; `ls-remote` confirmó remoto vacío. Push pendiente porque no hay autenticación de escritura disponible en la sesión. |
 | 17 | Informe académico editable y PDF | [`delivery/INFORME_ACADEMICO.md`](delivery/INFORME_ACADEMICO.md), PDF homónimo | Preparado | Datos académicos definitivos; sin enlace ni marcador YouTube. |
 | 18 | Video hasta cinco minutos | [`delivery/VIDEO_SCRIPT.md`](delivery/VIDEO_SCRIPT.md), checklist | Pendiente | Requiere grabación y publicación manual por estudiante. |
 
@@ -34,7 +34,7 @@ Estado técnico y de evidencia al 26 de diciembre de 2026; actualización docume
 | Cloud | 20 | Servicios en EC2, túnel, loopback, persistencia y evidencia | Implementado/verificado | Docente no entra directamente; demostración por video. Facturación y créditos no se auditaron desde la consola en esta sesión. |
 | QA | 15 | 26 Vitest, 25 E2E, 22 Newman, 235 MySQL, responsive | Implementado/verificado | Los resultados corresponden a artefactos documentados y no a un nuevo ciclo ejecutado durante la compilación del informe. |
 | Video | 15 | Guion y checklist | Pendiente | No se asigna puntuación; falta grabar y publicar. |
-| Documentación | 10 | README, matrices, evidencia e informe PDF | Preparado | Estado remoto GitHub aún sin confirmar por indisponibilidad DNS. |
+| Documentación | 10 | README, matrices, evidencia e informe PDF | Preparado | GitHub fue consultado y estaba vacío; el commit local está pendiente de push por autenticación. |
 
 Los máximos suman 100, pero no se asigna puntaje obtenido ni nota final. Esta evaluación corresponde al docente.
 
@@ -50,4 +50,4 @@ Capturas administrativas aún no recibidas: (1) pantalla del Free Plan y vencimi
 
 ## Entregables y cierre
 
-El informe en Markdown/PDF está preparado sin datos académicos provisionales y sin referencia a YouTube. Guion y checklist de grabación se mantienen como documentos independientes. TASK-006 sigue `IN PROGRESS` hasta que se grabe/publique el video y se incorporen/verifiquen sus entregables en el canal de entrega. La inspección/publicación segura de GitHub está bloqueada mientras no se pueda consultar el remoto; no se hará force push ni se asumirá que el remoto está vacío.
+El informe en Markdown/PDF está preparado sin datos académicos provisionales y sin referencia a YouTube. Guion y checklist de grabación se mantienen como documentos independientes. TASK-006 sigue `IN PROGRESS` hasta que el commit se publique y verifique y se grabe/publique el video. La consulta de GitHub confirmó remoto vacío; falta autenticación de escritura. No se hará force push.
