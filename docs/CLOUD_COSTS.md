@@ -1,6 +1,6 @@
 # Costos Cloud — TASK-006
 
-**Corte de información de cuenta:** 26 de diciembre de 2026. Los valores de cuenta fueron suministrados por el usuario; no se consultó AWS Billing desde esta sesión.
+**Corte de información de cuenta:** 26 de diciembre de 2026. Los valores de cuenta corresponden a observaciones de consola de esa fecha; no se consultó AWS Billing desde esta sesión.
 
 ## Estado reportado de la cuenta
 
@@ -38,14 +38,14 @@ AWS documenta el precio de t3.small para Linux en N. Virginia y el cobro por hor
 
 1. **Facturación estimada observada:** la consola mostró USD 0.00 y “No data” para diciembre de 2026 al momento indicado. Es una observación de interfaz, no prueba independiente de consumo cero.
 2. **Consumo de infraestructura:** el servicio estaba desplegado en una EC2 y un volumen EBS existentes. La actividad/hora facturable real de esos recursos no se obtuvo mediante Cost and Usage Report ni Billing en esta sesión.
-3. **Cobertura con créditos:** el usuario reportó USD 100.00 disponibles. No se calcula cuántos cargos fueron cubiertos ni el saldo posterior porque la evidencia disponible no incluye el desglose de créditos aplicados.
+3. **Cobertura con créditos:** la consola mostró USD 100.00 disponibles. No se calcula cuántos cargos fueron cubiertos ni el saldo posterior porque la evidencia disponible no incluye el desglose de créditos aplicados.
 
 El plan gratuito termina en la fecha indicada por la cuenta o según sus condiciones; los créditos promocionales tienen otro vencimiento. Mantener recursos activos después de agotarse o vencerse la cobertura puede generar cargos. El costo indicativo bruto no debe presentarse como costo observado ni como garantía de gratuidad.
 
 ## Referencias oficiales consultadas
 
-- [AWS Prescriptive Guidance: selección y costo de instancias T3 en us-east-1](https://docs.aws.amazon.com/prescriptive-guidance/latest/optimize-costs-microsoft-workloads/right-size-selection.html)
-- [Amazon EBS Pricing](https://aws.amazon.com/ebs/pricing/)
+- [Amazon EC2 T3 Instances: On-Demand Linux prices for US East (N. Virginia)](https://aws.amazon.com/ec2/instance-types/t3/)
+- [AWS Prescriptive Guidance: Amazon EBS gp3 capacity price](https://docs.aws.amazon.com/prescriptive-guidance/latest/optimize-costs-microsoft-workloads/ebs-migrate-gp2-gp3.html)
 - [Amazon VPC Pricing: IPv4 pública](https://aws.amazon.com/vpc/pricing/)
 - [AWS Billing: créditos para cuentas Free Plan](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans-activities.html)
 - [AWS Free Tier: administración de créditos y plan](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier.html)

@@ -96,11 +96,17 @@ Completar las tareas de backend, frontend e integración según [ROADMAP.md](ROA
 
 **Estado: IN PROGRESS.** Se consolidaron resultados técnicos con documentos/evidencia existentes, sin reconstruir la aplicación ni sumar ejecuciones repetidas como casos de prueba distintos.
 
-- Git/publicación: se renombró la rama local a `main`, se configuró `origin` con el repositorio oficial y se creó el commit raíz `9835bfa` con la identidad Git local. `git ls-remote --heads origin` respondió código 0 sin refs; el remoto estaba vacío antes del push. El push no se completó: no hay credenciales HTTPS legibles y el agente SSH rechazó la firma. No se usó force push. Estado detallado: [`evidence/task006/GITHUB_PUBLICATION.md`](evidence/task006/GITHUB_PUBLICATION.md).
+- Git/publicación: rama `main` publicada inicialmente y sincronizada con `origin/main` en `80e401d7d145bc6571a6aaa68423b5d63275664a`; este trabajo documental se añade después en la misma rama. El bloqueo de autenticación de los intentos iniciales quedó resuelto mediante publicación SSH desde la terminal del estudiante. Registro: [`GITHUB_PUBLICATION.md`](../GITHUB_PUBLICATION.md).
 - Se retiraron el ID de EC2 y la IP pública de copias publicables; scripts ahora requieren `EC2_HOST` y `SSH_KEY`. Se preservaron originales de los archivos editados en `.private-evidence-originals/`, excluida por `.gitignore`.
 - Contraseñas de desarrollo predefinidas se sustituyeron por variables de entorno obligatorias; `backend/.env.example` solo contiene placeholders. `.gitignore` excluye entornos privados, claves, dependencias, builds, logs no-evidencia y datos locales.
 - Conteos confirmados en reportes: 4 vistas; 15 operaciones REST; CRUD de 2 entidades; Maven 11; Vitest 26; MySQL 235 checks (más 2 checks de lectura tras reinicio informados separadamente); Newman 22; E2E 25 escenarios únicos. Responsive 360/768/1440; cero defectos críticos/altos abiertos en QA.
 - Datos de AWS informados el 26-12-2026 se separan de consumo real no medido y tarifa pública indicativa. La estimación bruta con EC2, gp3 e IPv4 es USD 20.43/mes. Se actualizaron `CLOUD_COSTS.md` y `DEPLOYMENT.md`.
-- Informe académico editable y PDF, guion de cinco minutos, checklist de grabación, matriz académica y checklist final preparados. El informe no contiene enlace ni marcador de YouTube.
+- Informe académico editable y PDF, guion de cinco minutos, checklist de grabación, matriz académica y checklist final preparados. Portada definitiva y sin enlace ni marcador de YouTube.
 - TASK-006-FIX-001: Maven/JDK 21 11/11; Vitest 26/26; ESLint y build pasaron; Compose normal y test config parsearon sin levantar servicios. Evidencia: [`evidence/task006/LOCAL_VERIFICATION.md`](evidence/task006/LOCAL_VERIFICATION.md). ESLint amplió su patrón a `.mjs` para comprobar el smoke script existente.
-- Pendiente: habilitar autenticación GitHub de escritura y publicar `main` tras comprobar refs; grabar/publicar video; capturas administrativas de Billing anonimizadas aún no recibidas. La ausencia de estas capturas se documenta sin inventar evidencia.
+- TASK-006-FIX-001 y TASK-006-FIX-002: COMPLETED. TASK-006-FIX-003: **COMPLETED** en esta revisión documental. Informe de 13 páginas regenerado e inspeccionado; portada, enlaces, HTTP, GitHub y fuentes reproducibles actualizados. No se repitieron suites funcionales. Pendientes de entrega: grabar/publicar el video y recibir, si se desea adjuntar, capturas administrativas de Billing anonimizadas. No hay bloqueo de autenticación GitHub vigente.
+
+### Actualización TASK-006-FIX-002 / FIX-003
+
+- TASK-006-FIX-001: **COMPLETED**. El conjunto documental inicial y la validación local quedaron registrados.
+- TASK-006-FIX-002: **COMPLETED**. El estudiante publicó por SSH; la rama `main` quedó sincronizada con `origin/main` en `80e401d7d145bc6571a6aaa68423b5d63275664a`. El bloqueo de autenticación es histórico.
+- TASK-006-FIX-003: **COMPLETED**. Se completaron y publicaron la portada definitiva, tabla de estados HTTP basada en implementación, matriz, documentación GitHub y fuente reproducible del PDF de 13 páginas. El video sigue pendiente.

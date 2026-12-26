@@ -63,8 +63,8 @@ La evidencia de despliegue está indexada en [evidence/task005/README.md](eviden
 
 ## Límite económico
 
-AWS Free Plan y créditos promocionales tienen vencimientos diferentes. La pantalla reportada por el usuario mostró USD 100.00 disponibles, Estimated grand total USD 0.00 y “No data” en diciembre de 2026. Esto no prueba uso cero ni cobertura efectiva. La estimación bruta es aproximadamente USD 20.43/mes con supuestos documentados en [CLOUD_COSTS.md](CLOUD_COSTS.md); no incluye tráfico ni impuestos.
+AWS Free Plan y créditos promocionales tienen vencimientos diferentes. La observación de consola del 26 de diciembre de 2026 mostró USD 100.00 disponibles, Estimated grand total USD 0.00 y “No data” para diciembre de 2026. Esto no prueba uso cero ni cobertura efectiva. La estimación bruta es aproximadamente USD 20.43/mes con supuestos documentados en [CLOUD_COSTS.md](CLOUD_COSTS.md); no incluye tráfico ni impuestos.
 
 ## Referencia privada que falta
 
-Para reforzar el informe, el usuario aún puede proporcionar capturas administrativas anonimizadas de Billing/Free Plan, saldo de créditos y periodo de diciembre de 2026. El índice de evidencia enumera exactamente las capturas pendientes. El acceso y la evidencia de funcionamiento de la aplicación ya existen; no se requiere publicar datos de cuenta o infraestructura.
+No se adjuntaron capturas administrativas anonimizadas de Billing/Free Plan, saldo de créditos y periodo de diciembre de 2026. El índice de evidencia enumera esos artefactos pendientes. El acceso y la evidencia de funcionamiento de la aplicación ya existen; no se requiere publicar datos de cuenta o infraestructura.

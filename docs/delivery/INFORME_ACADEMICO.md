@@ -2,7 +2,8 @@
 
 ## Programa académico
 
-[Dato no proporcionado]  
+Ingeniería de Sistemas<br>
+**Asignatura:** Ingeniería Web<br>
 **Actividad:** ACA  
 **Proyecto:** Credit Validation  
 **Título:** Sistema web de validación de datos para solicitudes de crédito  
@@ -16,19 +17,26 @@
 
 ## Tabla de contenido
 
-1. [Introducción](#1-introducción)
-2. [Objetivos y alcance](#2-objetivos-y-alcance)
-3. [Arquitectura y tecnologías](#3-arquitectura-y-tecnologías)
-4. [Modelo de datos](#4-modelo-de-datos)
-5. [Frontend](#5-frontend)
-6. [Backend y API REST](#6-backend-y-api-rest)
-7. [Despliegue Cloud](#7-despliegue-cloud)
-8. [Justificación económica](#8-justificación-económica)
-9. [Aseguramiento de calidad](#9-aseguramiento-de-calidad)
-10. [Seguridad y limitaciones](#10-seguridad-y-limitaciones)
-11. [Matriz de cumplimiento académico](#11-matriz-de-cumplimiento-académico)
-12. [Conclusiones](#12-conclusiones)
-13. [Referencias](#13-referencias)
+1. [Introducción](#1-introducción) ................................ 3
+2. [Objetivos y alcance](#2-objetivos-y-alcance) ................. 3
+3. [Arquitectura y tecnologías](#3-arquitectura-y-tecnologías) ... 3
+4. [Modelo de datos](#4-modelo-de-datos) ......................... 4
+5. [Frontend](#5-frontend) ....................................... 4
+6. [Backend y API REST](#6-backend-y-api-rest) ................... 9
+7. [Despliegue Cloud](#7-despliegue-cloud) ....................... 10
+8. [Justificación económica](#8-justificación-económica) ........ 11
+9. [Aseguramiento de calidad](#9-aseguramiento-de-calidad) ...... 11
+10. [Seguridad y limitaciones](#10-seguridad-y-limitaciones) .... 12
+11. [Matriz de cumplimiento académico](#11-matriz-de-cumplimiento-académico) ... 12
+12. [Conclusiones](#12-conclusiones) ............................. 13
+13. [Referencias](#13-referencias) ............................... 13
+
+**Accesos del proyecto**
+
+- Repositorio: [GitHub — panvarg11/credit-validation](https://github.com/panvarg11/credit-validation).
+- Documentación REST: Swagger UI en `/swagger-ui.html` y OpenAPI JSON en `/v3/api-docs`; [contrato capturado](../evidence/task004/openapi.json).
+- Colección Postman: [credit-validation.postman_collection.json](../../backend/postman/credit-validation.postman_collection.json).
+- Evidencias: [índice de archivos y resultados](../evidence/README.md).
 
 <div style="break-after: page;"></div>
 
@@ -84,7 +92,7 @@ La arquitectura es cliente-servidor desacoplada y el Backend es un monolito orga
 | Contrato | Especificación de operaciones y modelos REST | springdoc, Swagger UI, OpenAPI |
 | Verificación | Unitarias, frontend, API, MySQL y navegador | JUnit 5, Mockito, Vitest, Testing Library, Newman, Playwright |
 
-La organización por carpetas y la vista técnica completa aparecen en [ARCHITECTURE.md](../ARCHITECTURE.md). El desarrollo se realizó por un único integrante: Mario Pantoja Vargas. No se atribuyen roles adicionales de equipo.
+La organización por carpetas y la vista técnica completa aparecen en [ARCHITECTURE.md](../ARCHITECTURE.md). El único integrante, Mario Pantoja Vargas, asumió las responsabilidades de análisis, diseño, implementación, pruebas, despliegue y documentación.
 
 ## 4. Modelo de datos
 
@@ -137,9 +145,13 @@ El cliente carga catálogos desde el Backend, usa Fetch con rutas API y muestra 
 
 La regresión responsive midió 360, 768 y 1440 px, con ausencia de overflow horizontal en los escenarios verificados. Las imágenes siguientes proceden de capturas reales del proyecto y usan datos sintéticos.
 
-| Inicio, 1440 px | Registro, 360 px |
-|---|---|
-| ![Inicio en navegador, 1440 px](../evidence/task005/home-1440px.png) | ![Registro en navegador, 360 px](../evidence/task005/register-360px.png) |
+![Inicio en navegador, 1440 px](../evidence/task005/home-1440px.png)
+
+La captura móvil del formulario se divide en tres segmentos consecutivos para mantener legibles controles y etiquetas. Son recortes de la captura original de 360 px, sin estiramiento.
+
+<div class="mobile-capture"><img src="assets/register-360-top.png" alt="Formulario móvil, encabezado y selección de solicitante"></div>
+<div class="mobile-capture"><img src="assets/register-360-middle.png" alt="Formulario móvil, datos personales y residenciales"></div>
+<div class="mobile-capture"><img src="assets/register-360-bottom.png" alt="Formulario móvil, información financiera y pie de página"></div>
 
 | Listado, móvil | Detalle de solicitud, escritorio |
 |---|---|
@@ -173,11 +185,25 @@ Las reglas comprenden edad de 18 a 120 años, formatos genéricos de identificac
 
 Swagger UI está disponible en `/swagger-ui.html` y OpenAPI JSON en `/v3/api-docs`. El contrato capturado y resumen verificable están en [evidence/task004](../evidence/task004/README.md).
 
+### Códigos HTTP implementados
+
+| Código | Significado en este sistema | Comportamiento respaldado |
+|---:|---|---|
+| 200 | Consulta, actualización o eliminación masiva completada | GET de recursos, listados y catálogos; PUT devuelve el recurso; DELETE `/api/applications` devuelve `deletedCount`. |
+| 201 | Recurso creado | POST de persona o solicitud devuelve el recurso creado. |
+| 204 | Eliminación completada sin cuerpo | DELETE de una persona o una solicitud por identificador. |
+| 400 | Solicitud inválida | Bean Validation, JSON malformado o parámetros inválidos; respuesta estructurada. |
+| 404 | Recurso inexistente | La regla de negocio informa ausencia del recurso consultado o modificado. |
+| 409 | Conflicto con estado o integridad existente | Solicitud activa duplicada, dependencia referencial u otra restricción de datos. |
+| 500 | Error interno no previsto | Manejador general devuelve un mensaje genérico sin exponer trazas. |
+
+El contrato OpenAPI capturado declara respuesta 200 para cada operación; la ejecución de los controladores devuelve 201 para los dos POST y 204 para los DELETE por identificador, según el comportamiento real verificado. DELETE `/api/applications` conserva 200 porque devuelve `deletedCount`. Un origen web no permitido puede recibir 403 por la política CORS. Esa respuesta no implementa autorización de usuarios. La API no implementa 401 ni 403 por identidad o permisos; esta desviación académica permanece explícita en §10 y §11.
+
 ## 7. Despliegue Cloud
 
 La implementación desplegada usa AWS EC2 en `us-east-1` (N. Virginia): Ubuntu Server 24.04 LTS, `t3.small` con 2 vCPU y 2 GiB RAM, volumen raíz gp3 cifrado de 20 GiB y créditos CPU Standard. No se crearon recursos AWS adicionales. El swap persistente de 1 GiB reside en el disco existente.
 
-Nginx sirve el build estático del Frontend y enruta `/api` a Spring Boot. El Backend se administra como servicio systemd. MySQL 8.4 corre en Docker Compose con volumen persistente. Nginx, Spring y MySQL escuchan exclusivamente en loopback. Desde el cliente se verificaron bloqueados los puertos públicos 80, 3306 y 8080. El navegador local accede por un túnel SSH al puerto `127.0.0.1:18080`. El usuario confirmó personalmente que puede usar la aplicación con ese flujo.
+Nginx sirve el build estático del Frontend y enruta `/api` a Spring Boot. El Backend se administra como servicio systemd. MySQL 8.4 corre en Docker Compose con volumen persistente. Nginx, Spring y MySQL escuchan exclusivamente en loopback. Desde el cliente se verificaron bloqueados los puertos públicos 80, 3306 y 8080. El navegador local accede por un túnel SSH al puerto `127.0.0.1:18080`. El acceso funcional se verificó desde un navegador local mediante ese flujo.
 
 ```mermaid
 flowchart LR
@@ -188,11 +214,11 @@ flowchart LR
   S --> M[(MySQL :3306 / Docker Compose)]
 ```
 
-La evidencia incluye verificación de servicios, puertos, Newman en AWS, cuatro rutas en navegador y lectura de registros después de reiniciar MySQL y el servicio Spring. El usuario retira los datos sintéticos al finalizar las verificaciones. La configuración y comandos se encuentran en [DEPLOYMENT.md](../DEPLOYMENT.md) y [evidence/task005](../evidence/task005/README.md).
+La evidencia incluye verificación de servicios, puertos, Newman en AWS, cuatro rutas en navegador y lectura de registros después de reiniciar MySQL y el servicio Spring. Los registros sintéticos se retiraron al finalizar las verificaciones. La configuración y comandos se encuentran en [DEPLOYMENT.md](../DEPLOYMENT.md) y [evidence/task005](../evidence/task005/README.md).
 
 ## 8. Justificación económica
 
-El usuario reportó el 26 de diciembre de 2026: AWS Free Plan activo, créditos iniciales y disponibles de USD 100.00, vencimiento del Plan el 26 de junio de 2027, vencimiento de créditos promocionales el 26 de diciembre de 2027, periodo de facturación diciembre de 2026, Estimated grand total USD 0.00 y mensaje “No data”. Esta información de cuenta no se verificó de forma independiente en la consola.
+Según los datos de consola registrados el 26 de diciembre de 2026, AWS Free Plan estaba activo, los créditos iniciales y disponibles eran USD 100.00, el Plan vencía el 26 de junio de 2027 y los créditos promocionales el 26 de diciembre de 2027. Para el periodo de facturación diciembre de 2026, la pantalla mostraba Estimated grand total USD 0.00 y “No data”. Estos valores corresponden a la facturación estimada observada; no constituyen medición independiente del consumo real ni detalle de créditos aplicados.
 
 La facturación estimada observada, el consumo real de la infraestructura y la cobertura por créditos son conceptos separados. La interfaz USD 0.00/“No data” no prueba que los recursos consumieran cero. No se obtuvo un reporte real de uso ni el detalle de créditos aplicados. AWS no se presenta como gratuito indefinidamente.
 
@@ -245,15 +271,15 @@ La matriz refleja entregables comprobables y riesgos; no constituye nota otorgad
 | Cloud | 20 | EC2, Nginx, systemd, Compose, SSH, puertos y persistencia; `DEPLOYMENT.md`, `evidence/task005/` | Implementado y verificado | Evidencias administrativas de Billing no adjuntas; capturas de consola pendientes. |
 | QA | 15 | Maven, Vitest, MySQL, Newman, 25 E2E, responsive y seguridad; `QA_REPORT.md` | Implementado y verificado | Resultados se sustentan en artefactos existentes, no en repetición para este informe. |
 | Video | 15 | Guion y checklist en `docs/delivery/` | Pendiente de grabación/publicación | Deben aparecer los integrantes; único integrante: Mario Pantoja Vargas. Publicar público o no listado y verificar URL por separado. |
-| Documentación | 10 | README, documentación técnica, este informe Markdown/PDF, evidencias | Entregables documentales preparados | El remoto se verificó vacío y existe el commit local; la publicación espera autenticación GitHub de escritura. |
+| Documentación | 10 | README, documentación técnica, informe Markdown/PDF, evidencias y GitHub | Publicado y verificable | La publicación inicial de `main` quedó verificada en `80e401d7d145bc6571a6aaa68423b5d63275664a`; esta revisión queda registrada después en la rama. La grabación del video permanece pendiente. |
 
 ## 12. Conclusiones
 
 El resultado integra cuatro vistas con una API de 15 operaciones y dos entidades principales relacionadas. Las restricciones de identificación, integridad referencial y solicitud activa quedan respaldadas en reglas de servicio y base de datos. Las evidencias reportan 11 pruebas Maven, 26 Vitest, 235 comprobaciones contra MySQL, 22 aserciones Newman y 25 escenarios E2E únicos, además de verificaciones de persistencia y responsive design.
 
-El despliegue AWS fue comprobado mediante SSH y navegador por el usuario. La topología limita los servicios de aplicación a loopback y conserva la base mediante almacenamiento persistente. Su costo no es cero por definición: una estimación bruta de capacidad continua es aproximadamente USD 20.43 mensuales antes de cobertura, tráfico e impuestos, mientras que los datos de Billing disponibles son únicamente los valores reportados de una pantalla y no una medición de consumo independiente.
+El despliegue AWS fue comprobado mediante SSH y navegador. La topología limita los servicios de aplicación a loopback y conserva la base mediante almacenamiento persistente. Su costo no es cero por definición: una estimación bruta de capacidad continua es aproximadamente USD 20.43 mensuales antes de cobertura; la base no incluye tráfico adicional ni impuestos. Billing mostró un estimado de USD 0.00 y “No data”, valores que no miden el consumo real ni indican por sí solos la cobertura de créditos.
 
-El producto cumple el propósito académico de recepción, validación y almacenamiento. No se debe interpretar como motor de crédito ni sistema listo para producción: carece de autenticación/autorización, depende del acceso SSH para la demostración y aplica una limitación territorial deliberada. El video de sustentación está pendiente y el commit local aún requiere autenticación para publicarse en el remoto verificado como vacío.
+El producto cumple el propósito académico de recepción, validación y almacenamiento. No se debe interpretar como motor de crédito ni sistema listo para producción: carece de autenticación/autorización, depende del acceso SSH para la demostración y aplica una limitación territorial deliberada. La primera publicación verificada de `main` corresponde al commit `80e401d7d145bc6571a6aaa68423b5d63275664a`; las correcciones documentales de esta revisión se incorporan a continuación en la misma rama. El video de sustentación continúa pendiente de grabación y publicación.
 
 ## 13. Referencias
 
@@ -266,15 +292,6 @@ El producto cumple el propósito académico de recepción, validación y almacen
 7. Bootstrap. [Documentación oficial](https://getbootstrap.com/docs/5.3/).
 8. MySQL. [MySQL 8.4 Reference Manual](https://dev.mysql.com/doc/refman/8.4/en/).
 9. OpenAPI Initiative. [OpenAPI Specification](https://spec.openapis.org/oas/latest.html).
-10. AWS. [Precios de T3 para us-east-1](https://docs.aws.amazon.com/prescriptive-guidance/latest/optimize-costs-microsoft-workloads/right-size-selection.html), [EBS Pricing](https://aws.amazon.com/ebs/pricing/) y [VPC Pricing](https://aws.amazon.com/vpc/pricing/).
+10. AWS. [T3 On-Demand para Linux en N. Virginia](https://aws.amazon.com/ec2/instance-types/t3/), [precio gp3 por capacidad](https://docs.aws.amazon.com/prescriptive-guidance/latest/optimize-costs-microsoft-workloads/ebs-migrate-gp2-gp3.html) y [precio de IPv4 pública](https://aws.amazon.com/vpc/pricing/).
 11. AWS Billing. [Créditos del Free Plan](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans-activities.html).
 12. JUnit. [User Guide](https://junit.org/junit5/docs/current/user-guide/); [Vitest](https://vitest.dev/guide/); [Playwright](https://playwright.dev/docs/intro); [Newman](https://learning.postman.com/docs/collections/using-newman-cli/command-line-integration-with-newman/).
-
-### Enlaces del proyecto
-
-- Repositorio: [GitHub — panvarg11/credit-validation](https://github.com/panvarg11/credit-validation).
-- Documentación REST: Swagger UI en `/swagger-ui.html` y OpenAPI JSON en `/v3/api-docs` mediante el túnel; [contrato OpenAPI capturado](../evidence/task004/openapi.json).
-- Colección Postman: [credit-validation.postman_collection.json](../../backend/postman/credit-validation.postman_collection.json).
-- Evidencias: [índice de archivos y resultados](../evidence/README.md).
-- La sustentación se gestiona como entregable independiente. El guion y checklist están en `docs/delivery/`; este informe no incorpora la URL del video.
-

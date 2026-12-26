@@ -62,10 +62,10 @@ La exclusión de autenticación es una instrucción explícita de alcance para e
 
 | Tema | Decisión / estado | Motivo / efecto |
 |---|---|---|
-| Datos de portada | Mario Pantoja Vargas; Pedro Daniel Ospina Arias; CUN; Ingeniería Web; ACA; entrega 29-12-2026. | Datos definitivos suministrados por el usuario; no se añadieron nombres ni roles. |
+| Datos de portada | Mario Pantoja Vargas; Pedro Daniel Ospina Arias; CUN; programa Ingeniería de Sistemas; asignatura Ingeniería Web; ACA; entrega 29-12-2026. | Datos definitivos proporcionados para la portada; responsabilidades del único integrante descritas sin añadir datos académicos. |
 | Video | No incluir URL ni marcador de YouTube en el informe. | Guion y checklist permanecen como entregables independientes; PDF no se condiciona al video. |
 | Cuenta y precios AWS | Separar la pantalla estimada informada de consumo real y créditos. | No se obtuvo Cost and Usage Report ni lectura privada de Billing. Tarifas indicativas provienen de fuentes oficiales. |
 | IP e identificador EC2 | Eliminar de archivos publicables y parametrizar host en scripts. Conservar copia original local ignorada por Git. | Reduce divulgación de infraestructura y mantiene evidencia fuente fuera del conjunto publicable. |
 | Credenciales locales | Compose y Spring requieren variables privadas; se añadió `.env.example` con placeholders. | No versionar contraseñas ni depender de valores predeterminados publicados. |
-| Estado Git/GitHub | Rama local `main`, `origin` oficial y commit raíz local `9835bfa`. La consulta HTTPS de refs terminó 0 sin ramas; push bloqueado por falta de credenciales de escritura disponibles. | No había trabajo remoto que proteger en la consulta. No se utilizó force push ni se cambió visibilidad. El usuario debe habilitar una sesión GitHub autorizada para completar push. |
-| Estado TASK-006 | `IN PROGRESS`. | Falta publicación verificable, video y su incorporación a los entregables de sustentación. |
+| Estado Git/GitHub | Estado histórico: el primer intento de publicación no pudo autenticar. Estado actualizado: `main` y `origin/main` sincronizadas en `80e401d7d145bc6571a6aaa68423b5d63275664a`, remoto SSH oficial. | La publicación la realizó el estudiante desde terminal; no hubo force push ni cambio de visibilidad. El bloqueo de autenticación quedó resuelto y no es vigente. |
+| Estado TASK-006 | `IN PROGRESS`; FIX-001, FIX-002 y FIX-003 completadas. | Publicación GitHub verificada y revisión documental publicada. Falta grabación/publicación del video; el informe no incluye URL ni marcador. |

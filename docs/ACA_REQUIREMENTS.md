@@ -19,10 +19,10 @@ Estado técnico y de evidencia al 26 de diciembre de 2026; actualización docume
 | 11 | Pruebas automatizadas | Maven, Vitest, Playwright y QA | Implementado/verificado | 11 Maven, 26 Vitest y 25 escenarios E2E únicos. |
 | 12 | Evidencia y trazabilidad | [`evidence/README.md`](evidence/README.md) | Preparado | Evidencias ordenadas por categoría/tarea. |
 | 13 | Autenticación/autorización (401/403) | [`QA_REPORT.md`](QA_REPORT.md), sondeos de seguridad | Desviación explícita | No implementadas por exclusión aprobada de alcance. CORS 403 no cuenta como autorización. |
-| 14 | Despliegue Cloud | [`DEPLOYMENT.md`](DEPLOYMENT.md), `evidence/task005/` | Implementado/verificado | AWS EC2 existente; usuario verificó navegador por túnel SSH. |
-| 15 | Conectividad y justificación económica | [`CLOUD_COSTS.md`](CLOUD_COSTS.md) | Verificado con limitación | Estimación bruta USD 20.43/mes. Billing privado solo fue reportado por usuario; falta captura administrativa anonimizada para corroboración documental. |
-| 16 | Repositorio Git y trazabilidad remota | [`evidence/task006/GITHUB_PUBLICATION.md`](evidence/task006/GITHUB_PUBLICATION.md) | Bloqueado parcialmente | Rama local `main` y commit raíz `9835bfa`; `ls-remote` confirmó remoto vacío. Push pendiente porque no hay autenticación de escritura disponible en la sesión. |
-| 17 | Informe académico editable y PDF | [`delivery/INFORME_ACADEMICO.md`](delivery/INFORME_ACADEMICO.md), PDF homónimo | Preparado | Datos académicos definitivos; sin enlace ni marcador YouTube. |
+| 14 | Despliegue Cloud | [`DEPLOYMENT.md`](DEPLOYMENT.md), `evidence/task005/` | Implementado/verificado | AWS EC2 existente; acceso verificado desde navegador por túnel SSH. |
+| 15 | Conectividad y justificación económica | [`CLOUD_COSTS.md`](CLOUD_COSTS.md) | Verificado con limitación | Estimación bruta USD 20.43/mes. Billing muestra USD 0.00 estimado y “No data”; consumo real no medido y créditos promocionales informados por separado. Captura administrativa anonimizada no adjunta. |
+| 16 | Repositorio Git y trazabilidad remota | [`GITHUB_PUBLICATION.md`](../GITHUB_PUBLICATION.md) | COMPLETED | Repositorio público, `main` sincronizada con `origin/main`, commit de publicación inicial `80e401d7d145bc6571a6aaa68423b5d63275664a`; las correcciones finales se agregan después sobre `main`. |
+| 17 | Informe académico editable y PDF | [`delivery/INFORME_ACADEMICO.md`](delivery/INFORME_ACADEMICO.md), PDF homónimo | Preparado y revisado | Portada definitiva, paginación y sin enlace ni marcador YouTube. |
 | 18 | Video hasta cinco minutos | [`delivery/VIDEO_SCRIPT.md`](delivery/VIDEO_SCRIPT.md), checklist | Pendiente | Requiere grabación y publicación manual por estudiante. |
 
 ## Rúbrica y riesgos de pérdida de puntos
@@ -31,10 +31,10 @@ Estado técnico y de evidencia al 26 de diciembre de 2026; actualización docume
 |---|---:|---|---|---|
 | Frontend | 20 | Cuatro vistas, 26 Vitest, capturas y responsive | Implementado/verificado | La evaluación final puede requerir observar una demostración. |
 | Backend | 20 | 15 endpoints, 11 Maven, 235 checks MySQL, Newman | Implementado/verificado | Desviación 401/403 por ausencia deliberada de autenticación/autorización. |
-| Cloud | 20 | Servicios en EC2, túnel, loopback, persistencia y evidencia | Implementado/verificado | Docente no entra directamente; demostración por video. Facturación y créditos no se auditaron desde la consola en esta sesión. |
+| Cloud | 20 | Servicios en EC2, túnel, loopback, persistencia y evidencia | Implementado/verificado | Docente no entra directamente; demostración por video. Los valores de consola se reportan según observación del 26-12-2026; no hay captura administrativa adjunta ni medición independiente de consumo/aplicación de créditos. |
 | QA | 15 | 26 Vitest, 25 E2E, 22 Newman, 235 MySQL, responsive | Implementado/verificado | Los resultados corresponden a artefactos documentados y no a un nuevo ciclo ejecutado durante la compilación del informe. |
 | Video | 15 | Guion y checklist | Pendiente | No se asigna puntuación; falta grabar y publicar. |
-| Documentación | 10 | README, matrices, evidencia e informe PDF | Preparado | GitHub fue consultado y estaba vacío; el commit local está pendiente de push por autenticación. |
+| Documentación | 10 | README, matrices, evidencia e informe PDF | Publicada/verificada | Corrección de PDF/documentación en FIX-003; video queda pendiente como entrega audiovisual. |
 
 Los máximos suman 100, pero no se asigna puntaje obtenido ni nota final. Esta evaluación corresponde al docente.
 
@@ -44,10 +44,10 @@ El alcance aprobado excluye autenticación, autorización, gestión de identidad
 
 ## AWS, créditos y soporte de la afirmación de costo
 
-El usuario reportó el 26 de diciembre de 2026 Free Plan activo, créditos iniciales/disponibles por USD 100.00, vencimientos de 26 de junio de 2027 (plan) y 26 de diciembre de 2027 (créditos), y una pantalla de diciembre con Estimated grand total USD 0.00 y “No data”. Consumo real y créditos aplicados permanecen sin validación independiente. La estimación de capacidad continua con precios públicos es aproximadamente USD 20.43/mes antes de cobertura, tráfico e impuestos. No se afirma que AWS sea gratis indefinidamente.
+Los datos de consola registrados el 26 de diciembre de 2026 indican Free Plan activo, créditos iniciales/disponibles por USD 100.00, vencimientos de 26 de junio de 2027 (plan) y 26 de diciembre de 2027 (créditos), y una pantalla de diciembre con Estimated grand total USD 0.00 y “No data”. Consumo real y créditos aplicados permanecen sin validación independiente. La estimación de capacidad continua con precios públicos es aproximadamente USD 20.43/mes antes de cobertura, tráfico e impuestos. No se afirma que AWS sea gratis indefinidamente.
 
 Capturas administrativas aún no recibidas: (1) pantalla del Free Plan y vencimiento, (2) saldo/expiración de créditos y (3) periodo diciembre de 2026 con “No data” y Estimated grand total. Si se entregan, deben anonimizar account ID, correo, método de pago, IDs de recursos, IP y datos personales. Ver [`CLOUD_COSTS.md`](CLOUD_COSTS.md) para tarifas y fuentes oficiales.
 
 ## Entregables y cierre
 
-El informe en Markdown/PDF está preparado sin datos académicos provisionales y sin referencia a YouTube. Guion y checklist de grabación se mantienen como documentos independientes. TASK-006 sigue `IN PROGRESS` hasta que el commit se publique y verifique y se grabe/publique el video. La consulta de GitHub confirmó remoto vacío; falta autenticación de escritura. No se hará force push.
+El informe en Markdown/PDF está preparado sin datos académicos provisionales y sin referencia a YouTube. Guion y checklist de grabación se mantienen como documentos independientes. TASK-006 sigue `IN PROGRESS` hasta grabar/publicar el video y verificar la entrega audiovisual. GitHub está publicado y sincronizado; el commit inicial de referencia es `80e401d7d145bc6571a6aaa68423b5d63275664a` y las correcciones finales se registran después sobre `main`. El bloqueo previo de autenticación ya no está vigente.

@@ -89,7 +89,7 @@ npx --yes newman run backend/postman/credit-validation.postman_collection.json
 
 TASK-005 desplegó Frontend, Backend y MySQL en una EC2 existente en `us-east-1` (N. Virginia), Ubuntu Server 24.04 LTS, `t3.small` (2 vCPU, 2 GiB RAM), con volumen raíz de 20 GiB gp3 cifrado. Nginx sirve la SPA y actúa como proxy; Spring Boot corre como servicio systemd y MySQL en Docker Compose. Los tres servicios de aplicación se enlazan a loopback. No se crearon recursos AWS adicionales. La instancia usa créditos de CPU Standard y swap persistente de 1 GiB.
 
-La persona usuaria verificó el acceso en navegador mediante túnel SSH en el puerto local 18080. Configura localmente `EC2_HOST`, `EC2_USER` y `SSH_KEY`; sus valores privados no se guardan en el repositorio:
+El acceso en navegador se verificó mediante túnel SSH en el puerto local 18080. Configura localmente `EC2_HOST`, `EC2_USER` y `SSH_KEY`; sus valores privados no se guardan en el repositorio:
 
 ```bash
 ssh -i "$SSH_KEY" -N -L 127.0.0.1:18080:127.0.0.1:80 \
@@ -101,7 +101,7 @@ Abre `http://127.0.0.1:18080`. Los pasos reproducibles, topología y límites ec
 ## Evidencias y entrega académica
 
 - [Índice de evidencias](docs/evidence/README.md)
-- [Informe académico editable](docs/delivery/INFORME_ACADEMICO.md) y [PDF](docs/delivery/INFORME_ACADEMICO.pdf)
+- [Informe académico editable](docs/delivery/INFORME_ACADEMICO.md) y [PDF](docs/delivery/INFORME_ACADEMICO.pdf); [guía para regenerar el PDF](docs/delivery/BUILD_REPORT.md)
 - [Guion de sustentación](docs/delivery/VIDEO_SCRIPT.md)
 - [Checklist de grabación](docs/delivery/VIDEO_CHECKLIST.md)
 - [Requisitos académicos y matriz de cumplimiento](docs/ACA_REQUIREMENTS.md)
@@ -113,7 +113,11 @@ Abre `http://127.0.0.1:18080`. Los pasos reproducibles, topología y límites ec
 - El catálogo aplica la delimitación académica de DIVIPOLA descrita en [docs/DIVIPOLA_REVIEW.md](docs/DIVIPOLA_REVIEW.md).
 - Los datos de demostración deben ser ficticios. El producto no debe manejar información personal o financiera real.
 - El acceso Cloud de demostración requiere SSH; el docente verá el video y no accederá directamente al servidor.
-- Video de sustentación: pendiente de grabación y publicación por el equipo. El informe PDF no depende de ese enlace y no incorpora URL ni marcador de YouTube.
+- Video de sustentación: pendiente de grabación y publicación por el estudiante. El informe PDF no depende de ese enlace y no incorpora URL ni marcador de YouTube.
+
+## Publicación GitHub
+
+El repositorio público está en [panvarg11/credit-validation](https://github.com/panvarg11/credit-validation), rama `main`. La publicación inicial verificada corresponde al commit `80e401d7d145bc6571a6aaa68423b5d63275664a`; las correcciones finales se registran en un commit posterior de `main`. Los detalles están en [GITHUB_PUBLICATION.md](GITHUB_PUBLICATION.md).
 
 ## Referencias del proyecto
 
