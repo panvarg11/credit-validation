@@ -1,0 +1,15 @@
+TASK-005-FIX-001 — estado de listeners y puertos
+
+Listeners remotos
+Nginx:   127.0.0.1:80
+Spring:  [::ffff:127.0.0.1]:8080
+MySQL:   127.0.0.1:3306
+
+Sondeos públicos desde el cliente
+80:   blocked
+3306: blocked
+8080: blocked
+
+Conteo después de la limpieza
+personas sintéticas: 0
+solicitudes sintéticas: 0

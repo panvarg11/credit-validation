@@ -1,6 +1,6 @@
 # Índice de evidencias
 
-Evidencias de ejecuciones reales entre TASK-002 y TASK-005. Las pruebas usaron datos ficticios. Los índices por tarea registran fecha, alcance y reproducción. Los archivos publicados fueron revisados para quitar identificadores de infraestructura que no son necesarios; las capturas de aplicación muestran datos sintéticos.
+Evidencias de ejecuciones reales entre TASK-002 y TASK-005-FIX-001. Las pruebas usaron datos ficticios. Los índices por tarea registran fecha, alcance y reproducción. Los archivos publicados fueron revisados para quitar identificadores de infraestructura que no son necesarios; las capturas de aplicación muestran datos sintéticos.
 
 ## Evidencia representativa por categoría
 
@@ -17,6 +17,7 @@ Evidencias de ejecuciones reales entre TASK-002 y TASK-005. Las pruebas usaron d
 | Frontend | [`task003/README.md`](task003/README.md), [`task003/home-desktop.png`](task003/home-desktop.png), [`task003/register-mobile.png`](task003/register-mobile.png) | Cuatro vistas funcionales en navegadores/tamaños representativos. |
 | Responsive | [`task004/responsive/`](task004/responsive/), [`task005/register-360px.png`](task005/register-360px.png), [`task005/home-1440px.png`](task005/home-1440px.png) | 360, 768 y 1440 px, sin overflow horizontal en escenarios probados. |
 | AWS y persistencia | [`task005/README.md`](task005/README.md), [`task005/ec2-component-verification.txt`](task005/ec2-component-verification.txt), [`task005/persistence-after-restart.json`](task005/persistence-after-restart.json) | Servicios, loopback, API y lectura tras reinicios. |
+| CORS y CRUD AWS desde Chrome | [`task005-fix001/README.md`](task005-fix001/README.md), [`task005-fix001/browser-cors-smoke.json`](task005-fix001/browser-cors-smoke.json) | Causa y resolución 403 CORS, origen rechazado, operaciones de escritura reales, persistencia tras reinicio y puertos restringidos. |
 | Seguridad | [`task004/security-probes.json`](task004/security-probes.json), [`task004/network-bindings.txt`](task004/network-bindings.txt), [`task005/public-port-check.txt`](task005/public-port-check.txt) | Sondeos sintéticos, bind de servicios y puertos no accesibles públicamente. |
 | Costos | [`../CLOUD_COSTS.md`](../CLOUD_COSTS.md) | Valores reportados por usuario separados de consumo observado y estimación indicativa. Las capturas administrativas de Billing siguen pendientes. |
 
@@ -26,12 +27,13 @@ Evidencias de ejecuciones reales entre TASK-002 y TASK-005. Las pruebas usaron d
 - [TASK-003: capturas funcionales](task003/README.md)
 - [TASK-004: auditoría integral QA](task004/README.md)
 - [TASK-005: despliegue AWS](task005/README.md)
+- [TASK-005-FIX-001: corrección CORS y smoke de Chrome AWS](task005-fix001/README.md)
 - [TASK-006-FIX-001: verificaciones locales previas a Git](task006/LOCAL_VERIFICATION.md)
 - [TASK-006-FIX-001: estado de publicación GitHub](task006/GITHUB_PUBLICATION.md)
 
 ## Conteos consolidados
 
-- Maven: 11 pruebas aprobadas.
+- Maven: 13 pruebas aprobadas en la verificación actual (11 funcionales previas y 2 de CORS); los logs históricos de TASK-004/005 conservan su resultado original de 11.
 - Vitest: 26 pruebas aprobadas en tres archivos.
 - MySQL: 235 comprobaciones HTTP, reglas, integridad y concurrencia; la evidencia independiente posterior al reinicio es adicional y se describe como 2 checks, no se agrega a las 235.
 - Newman: 22 requests y 22 aserciones aprobadas.

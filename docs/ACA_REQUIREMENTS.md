@@ -16,12 +16,12 @@ Estado técnico y de evidencia al 26 de diciembre de 2026; actualización docume
 | 8 | 15 endpoints REST documentados | [`task004/openapi.json`](evidence/task004/openapi.json) y resumen | Implementado/verificado | Swagger UI/OpenAPI respondieron correctamente. |
 | 9 | Respuestas exitosas y errores | Newman y MySQL | Implementado/verificado con limitación | 2xx, 400, 404, 409. Sin 401/403 de identidad por alcance. |
 | 10 | Colección Postman con éxitos/errores | Colección del Backend y reportes Newman | Implementado/verificado | 22 requests/22 aserciones, cero fallos. |
-| 11 | Pruebas automatizadas | Maven, Vitest, Playwright y QA | Implementado/verificado | 11 Maven, 26 Vitest y 25 escenarios E2E únicos. |
+| 11 | Pruebas automatizadas | Maven, Vitest, Playwright y QA | Implementado/verificado | 13 Maven (11 funcionales y 2 CORS), 26 Vitest y 25 escenarios E2E únicos; Chrome verificó CRUD AWS por túnel. |
 | 12 | Evidencia y trazabilidad | [`evidence/README.md`](evidence/README.md) | Preparado | Evidencias ordenadas por categoría/tarea. |
 | 13 | Autenticación/autorización (401/403) | [`QA_REPORT.md`](QA_REPORT.md), sondeos de seguridad | Desviación explícita | No implementadas por exclusión aprobada de alcance. CORS 403 no cuenta como autorización. |
-| 14 | Despliegue Cloud | [`DEPLOYMENT.md`](DEPLOYMENT.md), `evidence/task005/` | Implementado/verificado | AWS EC2 existente; acceso verificado desde navegador por túnel SSH. |
+| 14 | Despliegue Cloud | [`DEPLOYMENT.md`](DEPLOYMENT.md), `evidence/task005/`, `evidence/task005-fix001/` | Implementado/verificado | AWS EC2 existente; CRUD real verificado en Chrome por túnel SSH; persistencia revisada tras reinicio. |
 | 15 | Conectividad y justificación económica | [`CLOUD_COSTS.md`](CLOUD_COSTS.md) | Verificado con limitación | Estimación bruta USD 20.43/mes. Billing muestra USD 0.00 estimado y “No data”; consumo real no medido y créditos promocionales informados por separado. Captura administrativa anonimizada no adjunta. |
-| 16 | Repositorio Git y trazabilidad remota | [`GITHUB_PUBLICATION.md`](../GITHUB_PUBLICATION.md) | COMPLETED | Repositorio público, `main` sincronizada con `origin/main`, commit de publicación inicial `80e401d7d145bc6571a6aaa68423b5d63275664a`; las correcciones finales se agregan después sobre `main`. |
+| 16 | Repositorio Git y trazabilidad remota | [`GITHUB_PUBLICATION.md`](../GITHUB_PUBLICATION.md) | COMPLETED | Repositorio público; TASK-005-FIX-002 sincroniza esta revisión mediante push normal sobre `main`, sin force push. |
 | 17 | Informe académico editable y PDF | [`delivery/INFORME_ACADEMICO.md`](delivery/INFORME_ACADEMICO.md), PDF homónimo | Preparado y revisado | Portada definitiva, paginación y sin enlace ni marcador YouTube. |
 | 18 | Video hasta cinco minutos | [`delivery/VIDEO_SCRIPT.md`](delivery/VIDEO_SCRIPT.md), checklist | Pendiente | Requiere grabación y publicación manual por estudiante. |
 
@@ -30,10 +30,10 @@ Estado técnico y de evidencia al 26 de diciembre de 2026; actualización docume
 | Criterio | Máximo | Evidencia | Estado verificable | Riesgo académico identificado |
 |---|---:|---|---|---|
 | Frontend | 20 | Cuatro vistas, 26 Vitest, capturas y responsive | Implementado/verificado | La evaluación final puede requerir observar una demostración. |
-| Backend | 20 | 15 endpoints, 11 Maven, 235 checks MySQL, Newman | Implementado/verificado | Desviación 401/403 por ausencia deliberada de autenticación/autorización. |
+| Backend | 20 | 15 endpoints, 13 Maven, 235 checks MySQL, Newman | Implementado/verificado | Desviación 401/403 por ausencia deliberada de autenticación/autorización; el 403 CORS no cuenta como control de identidad. |
 | Cloud | 20 | Servicios en EC2, túnel, loopback, persistencia y evidencia | Implementado/verificado | Docente no entra directamente; demostración por video. Los valores de consola se reportan según observación del 26-12-2026; no hay captura administrativa adjunta ni medición independiente de consumo/aplicación de créditos. |
 | QA | 15 | 26 Vitest, 25 E2E, 22 Newman, 235 MySQL, responsive | Implementado/verificado | Los resultados corresponden a artefactos documentados y no a un nuevo ciclo ejecutado durante la compilación del informe. |
-| Video | 15 | Guion y checklist | Pendiente | No se asigna puntuación; falta grabar y publicar. |
+| Video | 15 | Guion y checklist | Pendiente | Modalidad individual; falta grabar y publicar. |
 | Documentación | 10 | README, matrices, evidencia e informe PDF | Publicada/verificada | Corrección de PDF/documentación en FIX-003; video queda pendiente como entrega audiovisual. |
 
 Los máximos suman 100, pero no se asigna puntaje obtenido ni nota final. Esta evaluación corresponde al docente.

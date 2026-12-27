@@ -1,0 +1,50 @@
+{
+  "result": "passed",
+  "origin": "http://127.0.0.1:18080",
+  "views": [
+    {
+      "path": "/",
+      "status": 200,
+      "heading": "Información clara. Registro confiable."
+    },
+    {
+      "path": "/register",
+      "status": 200,
+      "heading": "Crear un registro"
+    },
+    {
+      "path": "/records",
+      "status": 200,
+      "heading": "Registros"
+    },
+    {
+      "path": "/records/person/:id",
+      "status": 200,
+      "heading": "Prueba CORS Sintética"
+    },
+    {
+      "path": "/records/application/:id",
+      "status": 200,
+      "heading": "Solicitud #<id>"
+    },
+    {
+      "path": "/swagger-ui.html",
+      "status": 200
+    }
+  ],
+  "catalogs": {
+    "departments": 33,
+    "municipalitiesForBogota": 1,
+    "maritalStatuses": 6,
+    "documentTypes": 4
+  },
+  "crud": {
+    "minimumAgeRejected": true,
+    "personCreatedAndUpdated": true,
+    "applicationCreatedAndUpdated": true,
+    "activeDuplicateRejected": 409,
+    "reads": 4,
+    "deletedSyntheticRecords": true
+  },
+  "cleanup": "passed"
+}

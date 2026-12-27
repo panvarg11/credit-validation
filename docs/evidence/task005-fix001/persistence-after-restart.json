@@ -1,0 +1,9 @@
+{
+  "result": "passed",
+  "servicesRestarted": ["mysql Docker container", "credit-validation.service"],
+  "syntheticPerson": { "httpAfterRestart": 200 },
+  "syntheticApplication": { "httpAfterRestart": 200 },
+  "cleanup": "passed",
+  "remainingSyntheticPeople": 0,
+  "remainingSyntheticApplications": 0
+}

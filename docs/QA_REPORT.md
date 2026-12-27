@@ -127,11 +127,19 @@ Newman recorrió los 22 requests y sus 22 aserciones por el túnel SSH; Chrome v
 
 La estimación de costos no consulta el Billing privado de la cuenta. Se documentan precios públicos indicativos y el saldo/vencimiento reportados por el usuario; revisar AWS Billing para confirmar consumo real antes de extender el uso de la instancia.
 
+## TASK-005-FIX-001 — CORS AWS
+
+Se reprodujo el preflight del navegador por túnel antes de cambiar configuración: `OPTIONS /api/people`, origen `http://127.0.0.1:18080`, respuesta 403 `Invalid CORS request`. La configuración efectiva de backend no tenía `CORS_ALLOWED_ORIGINS`; aplicaba el default de desarrollo `http://localhost:5173`. Nginx pasaba `Host: $host` (sin puerto local) y solo `X-Forwarded-Proto`; Spring no interpretaba encabezados reenviados. El navegador enviaba un origen que Spring no permitía y el proxy ocultaba la autoridad local del túnel.
+
+Se cambió Nginx a `$http_host`, se añadieron `X-Forwarded-Host`/`X-Forwarded-Proto`, se habilitó la estrategia `framework` de Spring y el script de activación fija el origen de despliegue al túnel documentado. El preflight válido devolvió 200; un origen externo siguió obteniendo 403. Pruebas Maven 13/13 (incluye permitir/rechazar CORS), Vitest 26/26, ESLint y build aprobados.
+
+Chrome real por túnel: inicio, registro, listado, detalle persona, detalle solicitud y Swagger respondieron 200; los cuatro catálogos se cargaron; se comprobó edad mínima, CRUD de ambas entidades, 409 de solicitud activa duplicada y borrado sintético. La persistencia se verificó después de reiniciar MySQL y Spring. Auditoría final: cero registros de prueba. Bindings loopback confirmados y sondeos públicos a 80/3306/8080 bloqueados. Evidencia y reproducción: [`evidence/task005-fix001/README.md`](evidence/task005-fix001/README.md).
+
 ## Revisión de entrega TASK-006
 
 La auditoría de archivos listos para publicación identificó identificador de instancia, dirección IPv4 pública y credenciales locales de ejemplo en archivos de configuración. Se reemplazaron por placeholders/configuración de entorno y los scripts Cloud requieren `EC2_HOST` y `SSH_KEY` locales. Las evidencias originales de los archivos editados se conservaron en `.private-evidence-originals/`, ignorada por Git. No se encontró material de clave privada ni token AWS en los archivos publicables inspeccionados. La copia local empezó sin commits; una consulta HTTPS posterior confirmó el remoto vacío (código 0, sin refs), así que no había historial remoto existente que inspeccionar.
 
-Los conteos consolidados continúan siendo 11 pruebas Maven, 26 Vitest, 235 checks MySQL, 22 requests/aserciones Newman y 25 escenarios Playwright únicos. Los dos checks de persistencia de TASK-002/004 se describen aparte; no se suman a 235. AWS ejecutó nuevamente Maven/Vitest/build/Newman/navegador como regresiones de despliegue; no se cuentan como casos adicionales. Se creó `CLOUD_COSTS.md` para separar la pantalla estimada que reportó el usuario de consumo no medido y créditos disponibles. La estimación mensual indicativa cambió al cálculo solicitado de USD 20.43 (EC2, 20 GiB gp3 e IPv4 pública).
+Los conteos consolidados actuales son 13 pruebas Maven (11 anteriores más 2 pruebas de CORS), 26 Vitest, 235 checks MySQL, 22 requests/aserciones Newman y 25 escenarios Playwright únicos. Los checks históricos de persistencia de TASK-002/004 se describen aparte; no se suman a 235. El smoke de Chrome en AWS cubrió CRUD y limpieza, y la prueba tras reinicio confirmó persistencia MySQL. Las ejecuciones repetidas de suites por el despliegue no se cuentan como casos adicionales. Se creó `CLOUD_COSTS.md` para separar la pantalla estimada que reportó el usuario de consumo no medido y créditos disponibles. La estimación mensual indicativa cambió al cálculo solicitado de USD 20.43 (EC2, 20 GiB gp3 e IPv4 pública).
 
 El informe Markdown y PDF, guion y checklist de video están preparados. El video aún no está grabado ni publicado. Los artefactos administrativos de AWS Billing no están disponibles; cualquier captura debe ser proporcionada y anonimizada por el usuario.
 
@@ -140,3 +148,7 @@ En TASK-006-FIX-001 se repitieron Maven con JDK 21, Vitest, ESLint, build y vali
 La revisión final staged incluyó 189 archivos. No incluyó `.private-evidence-originals/`, archivos `.env`, claves, `node_modules`, `target`, `dist` ni outputs de pruebas temporales. El scan staged no encontró claves AWS, claves privadas, ARN con account ID ni los identificadores/IP retirados. En la revisión inicial se inspeccionaron el PDF de 10 páginas y 28 capturas de interfaz, todas de la aplicación con datos sintéticos. TASK-006-FIX-003 regeneró el PDF en 13 páginas, amplió la captura móvil a tres páginas consecutivas y volvió a inspeccionar visualmente todas las páginas; la verificación de enlaces quedó documentada en `docs/delivery/BUILD_REPORT.md`.
 
 Historial de publicación (estado inicial de TASK-006): la consulta de refs no encontró ramas y los primeros intentos de push fallaron por autenticación. Actualización posterior verificada por el estudiante: el repositorio público tiene `main` en `80e401d7d145bc6571a6aaa68423b5d63275664a`, sincronizada con `origin/main`; el bloqueo quedó resuelto. Ver [`GITHUB_PUBLICATION.md`](../GITHUB_PUBLICATION.md).
+
+### Actualización TASK-005-FIX-002
+
+Se incorporaron resultados de CORS y CRUD Chrome AWS al informe académico Markdown/PDF, README y guion. El PDF vigente tiene 14 páginas A4; se inspeccionó página por página y mantiene la modalidad individual, los datos académicos aprobados y la ausencia de enlace/marcador de YouTube. TASK-006 continúa `IN PROGRESS` hasta completar y verificar el video.

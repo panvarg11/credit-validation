@@ -53,6 +53,15 @@ La exclusión de autenticación es una instrucción explícita de alcance para e
 | Recursos | Java 21 `-Xms128m -Xmx512m -XX:MaxMetaspaceSize=192m`, límite systemd 900 MiB; MySQL `mem_limit: 512m`, buffer pool 256 MiB, máximo 40 conexiones. Swap persistente de 1 GiB. | Ajuste para 2 GiB de RAM. La verificación mostró 923 MiB disponibles y aproximadamente 568 KiB de swap usado durante carga de prueba. |
 | Costo | Se conserva el plan y saldo que reportó el usuario; no se contrató ni habilitó otro servicio. Se documenta el precio público indicativo y el saldo debe consultarse en Billing. | Las cuotas/credits aplicables y el saldo efectivo dependen de la cuenta; no se accedió a AWS Billing desde esta sesión. Ver [costos y fuentes](evidence/task005/README.md#costo-y-alcance). |
 
+## TASK-005-FIX-001 — CORS del túnel SSH
+
+| Tema | Decisión | Motivo / efecto |
+|---|---|---|
+| Origen autorizado del despliegue | Permitir únicamente `http://127.0.0.1:18080` en el Backend EC2. | Es el origen local fijo que carga la SPA por el túnel documentado. No se usa wildcard y el origen de desarrollo `localhost:5173` no se necesita en producción. |
+| Contexto del proxy | Nginx reenvía Host con puerto y `X-Forwarded-Host`/`X-Forwarded-Proto`; Spring usa estrategia `framework`. | Conserva la autoridad del navegador que el listener remoto en loopback no puede inferir desde `$host`/`$scheme`. |
+
+La causa operativa confirmada fue un origen de túnel ausente en la configuración efectiva, junto con el puerto perdido en el Host proxied y la falta de tratamiento de encabezados reenviados. Un HTTP 403 CORS identifica un origen web rechazado; no es 403 de autorización. Autenticación/autorización de usuarios sigue fuera del alcance aprobado.
+
 ## Supuestos de esta tarea
 
 - El repositorio estaba vacío salvo por `.git` al iniciar TASK-001.

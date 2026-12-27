@@ -1,0 +1,15 @@
+TASK-005-FIX-001 — probes por el túnel SSH (sin host público)
+Fecha: 2026-12-26/27 America/Bogota
+
+Antes de la corrección
+OPTIONS /api/people
+Origin: http://127.0.0.1:18080
+Access-Control-Request-Method: POST
+Access-Control-Request-Headers: content-type
+Resultado: HTTP 403 — Invalid CORS request
+
+Después de la corrección
+Mismo preflight del origen documentado del túnel: HTTP 200.
+Preflight desde https://unapproved.example: HTTP 403 — Invalid CORS request.
+
+No se usó wildcard; el origen de túnel se configura de forma explícita.

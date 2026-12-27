@@ -61,6 +61,12 @@ La verificación remota de persistencia ejecuta reinicios de servicios; no se re
 
 La evidencia de despliegue está indexada en [evidence/task005/README.md](evidence/task005/README.md): regresión previa, componentes, listeners, puertos, 22 aserciones Newman por túnel, pruebas de navegador, capturas desktop/móvil y persistencia después del reinicio. Esa evidencia se generó el 26 de diciembre de 2026. Se verificó también que el usuario pudo abrir la aplicación en un navegador por el túnel.
 
+### Corrección CORS del túnel
+
+La reproducción confirmó 403 en `OPTIONS /api/people`: el origen local del navegador no estaba permitido en Spring, Nginx pasaba `Host: $host` y perdía el puerto del túnel, y Spring no interpretaba encabezados reenviados. Ahora Nginx conserva `$http_host` y reenvía `X-Forwarded-Host`/`X-Forwarded-Proto`, Spring usa la estrategia `framework` y el entorno desplegado permite únicamente el origen documentado del túnel. El preflight válido pasó a HTTP 200 y un origen externo siguió rechazado con 403.
+
+Con el túnel abierto, reproduce Chrome con `(cd frontend && node scripts/aws-cors-browser-smoke.mjs)`. La verificación de persistencia reinicia MySQL y Spring, consulta los registros sintéticos y los elimina: `EC2_HOST='<host>' EC2_USER=ubuntu SSH_KEY='<clave-local>' DEPLOYMENT_BASE_URL=http://127.0.0.1:18080 python3 deploy/aws/verify-persistence.py`. `verify-public-ports.py` prueba 80/3306/8080 desde el cliente y `verify-ec2.sh` valida listeners, servicios y conteos. Resultados: [`evidence/task005-fix001/README.md`](evidence/task005-fix001/README.md).
+
 ## Límite económico
 
 AWS Free Plan y créditos promocionales tienen vencimientos diferentes. La observación de consola del 26 de diciembre de 2026 mostró USD 100.00 disponibles, Estimated grand total USD 0.00 y “No data” para diciembre de 2026. Esto no prueba uso cero ni cobertura efectiva. La estimación bruta es aproximadamente USD 20.43/mes con supuestos documentados en [CLOUD_COSTS.md](CLOUD_COSTS.md); no incluye tráfico ni impuestos.

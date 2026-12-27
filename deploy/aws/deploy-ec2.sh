@@ -17,8 +17,8 @@ if [[ -n ${JAVA_HOME:-} ]]; then
     PATH="$JAVA_HOME/bin:$PATH"
     export PATH
 fi
-if ! java -version 2>&1 | grep -q 'version "21'; then
-    echo "Configura JAVA_HOME/PATH con Java 21 antes del despliegue." >&2
+if ! java -version 2>&1 | grep -Eq 'version "(2[1-9]|[3-9][0-9])'; then
+    echo "Configura JAVA_HOME/PATH con Java 21 o posterior antes del despliegue." >&2
     exit 1
 fi
 

@@ -21,6 +21,14 @@ test -s "$release_dir/backend/app.jar"
 test -s "$release_dir/frontend/index.html"
 test -s "$release_dir/infra/compose.yaml"
 
+# Keep the existing private database settings and enforce the documented SSH-tunnel origin.
+backend_env=/etc/credit-validation/backend.env
+if grep -q '^CORS_ALLOWED_ORIGINS=' "$backend_env"; then
+    sed -i 's|^CORS_ALLOWED_ORIGINS=.*$|CORS_ALLOWED_ORIGINS=http://127.0.0.1:18080|' "$backend_env"
+else
+    printf '\nCORS_ALLOWED_ORIGINS=http://127.0.0.1:18080\n' >> "$backend_env"
+fi
+
 chown -R root:root "$release_dir"
 chmod -R go-w "$release_dir"
 install -o root -g root -m 0644 "$release_dir/infra/compose.yaml" "$root/infra/compose.yaml"

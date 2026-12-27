@@ -33,7 +33,7 @@ if [[ ! -e /etc/credit-validation/mysql.env && ! -e /etc/credit-validation/backe
     umask 077
     printf 'MYSQL_DATABASE=credit_validation\nMYSQL_USER=credit_user\nMYSQL_PASSWORD=%s\nMYSQL_ROOT_PASSWORD=%s\n' \
         "$mysql_password" "$root_password" > /etc/credit-validation/mysql.env
-    printf 'DB_URL=jdbc:mysql://127.0.0.1:3306/credit_validation?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC\nDB_USERNAME=credit_user\nDB_PASSWORD=%s\nSERVER_ADDRESS=127.0.0.1\nPORT=8080\nLOGGING_FILE_NAME=/var/log/credit-validation/backend.log\n' \
+    printf 'DB_URL=jdbc:mysql://127.0.0.1:3306/credit_validation?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC\nDB_USERNAME=credit_user\nDB_PASSWORD=%s\nSERVER_ADDRESS=127.0.0.1\nPORT=8080\nCORS_ALLOWED_ORIGINS=http://127.0.0.1:18080\nLOGGING_FILE_NAME=/var/log/credit-validation/backend.log\n' \
         "$mysql_password" > /etc/credit-validation/backend.env
     chown root:root /etc/credit-validation/mysql.env
     chmod 0600 /etc/credit-validation/mysql.env

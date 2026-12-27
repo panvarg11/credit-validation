@@ -25,11 +25,11 @@ Ingeniería de Sistemas<br>
 6. [Backend y API REST](#6-backend-y-api-rest) ................... 9
 7. [Despliegue Cloud](#7-despliegue-cloud) ....................... 10
 8. [Justificación económica](#8-justificación-económica) ........ 11
-9. [Aseguramiento de calidad](#9-aseguramiento-de-calidad) ...... 11
+9. [Aseguramiento de calidad](#9-aseguramiento-de-calidad) ...... 12
 10. [Seguridad y limitaciones](#10-seguridad-y-limitaciones) .... 12
-11. [Matriz de cumplimiento académico](#11-matriz-de-cumplimiento-académico) ... 12
+11. [Matriz de cumplimiento académico](#11-matriz-de-cumplimiento-académico) ... 13
 12. [Conclusiones](#12-conclusiones) ............................. 13
-13. [Referencias](#13-referencias) ............................... 13
+13. [Referencias](#13-referencias) ............................... 14
 
 **Accesos del proyecto**
 
@@ -214,7 +214,15 @@ flowchart LR
   S --> M[(MySQL :3306 / Docker Compose)]
 ```
 
-La evidencia incluye verificación de servicios, puertos, Newman en AWS, cuatro rutas en navegador y lectura de registros después de reiniciar MySQL y el servicio Spring. Los registros sintéticos se retiraron al finalizar las verificaciones. La configuración y comandos se encuentran en [DEPLOYMENT.md](../DEPLOYMENT.md) y [evidence/task005](../evidence/task005/README.md).
+### Corrección CORS y proxy inverso
+
+En la demostración se reprodujo un `403 Invalid CORS request` al enviar el formulario desde el navegador por túnel. Spring no tenía configurado el origen local de despliegue y usaba `http://localhost:5173`; Nginx pasaba `Host: $host`, que eliminaba el puerto local del túnel, y Spring no procesaba los encabezados reenviados. El conjunto hacía que el origen visible al navegador no coincidiera con el origen configurado en el Backend.
+
+La corrección conserva `Host` con `$http_host`, reenvía `X-Forwarded-Host` y `X-Forwarded-Proto`, y configura Spring Boot con `server.forward-headers-strategy: framework`. El entorno desplegado autoriza exclusivamente el origen local documentado del túnel. El preflight válido pasó de HTTP 403 a HTTP 200; un origen externo no aprobado siguió rechazado con HTTP 403. No se habilitó wildcard ni se modificó la red.
+
+Chrome real, conectado al entorno AWS mediante el túnel, cargó Inicio, Registro, Listado, detalles de persona y solicitud, y Swagger. Desde ese navegador se verificaron los catálogos, alta/consulta/actualización/borrado de personas y solicitudes, el rechazo de menor de edad y el conflicto de solicitud activa duplicada. Tras reiniciar MySQL y Spring, dos registros sintéticos siguieron consultables y fueron eliminados. La evidencia reproducible está en [task005-fix001](../evidence/task005-fix001/README.md).
+
+La evidencia previa incluye verificación de servicios, puertos, Newman en AWS y responsive. Los registros sintéticos se retiraron al finalizar. Configuración y comandos: [DEPLOYMENT.md](../DEPLOYMENT.md), [evidence/task005](../evidence/task005/README.md) y [evidence/task005-fix001](../evidence/task005-fix001/README.md).
 
 ## 8. Justificación económica
 
@@ -237,21 +245,21 @@ La estrategia combinó pruebas unitarias, validación HTTP contra MySQL, integri
 
 | Nivel | Resultado documentado |
 |---|---|
-| Maven/JUnit/Mockito | 11 pruebas aprobadas, cero fallos/errores. |
+| Maven/JUnit/Mockito | 13 pruebas aprobadas, cero fallos/errores (11 funcionales previas y 2 nuevas de CORS permitido/rechazado). |
 | Vitest/Testing Library | 26 pruebas aprobadas en tres archivos. |
 | MySQL real | 235 comprobaciones API, regla, integridad/concurrencia aprobadas; persistencia leída tras reinicios. |
 | Postman/Newman | 22 peticiones, 22 aserciones, cero fallos. |
 | Playwright/Chrome | E2E-001..024 y E2E-025 posterior al reinicio: 25 escenarios únicos. |
 | Responsive | 360, 768 y 1440 px; sin overflow horizontal en flujos comprobados. |
 | Calidad estática/build | ESLint y build Vite concluidos; auditoría npm reportó cero vulnerabilidades en la ejecución documentada. |
-| AWS | Newman y Chrome contra el despliegue; servicios activos, red loopback y persistencia verificadas. |
+| AWS | Chrome real por túnel comprobó las vistas, catálogos y CRUD; MySQL conservó datos sintéticos tras reinicio y se limpiaron. Servicios activos y red loopback. |
 
 La prueba de concurrencia de solicitudes activas observó una creación exitosa y once conflictos entre doce solicitudes simultáneas. QA cerró observaciones de lint y corrigió listeners locales que inicialmente estaban abiertos a todas las interfaces. No quedaron defectos críticos o altos abiertos en la auditoría reportada. Las distintas ejecuciones de una suite no se suman como pruebas nuevas. La matriz completa está en [QA_REPORT.md](../QA_REPORT.md); el índice por artefacto en [evidence/README.md](../evidence/README.md).
 
 ## 10. Seguridad y limitaciones
 
 - **Autenticación y autorización:** no implementadas de forma deliberada por el alcance aprobado. No existen usuarios, roles ni permisos.
-- **Desviación académica 401/403:** la API no produce 401/403 por identidad o autorización. La respuesta 403 de CORS a un origen no permitido no representa control de acceso. Los errores funcionales implementados y probados incluyen 400, 404 y 409. Esta diferencia se declara para revisión de la rúbrica.
+- **Desviación académica 401/403:** la API no produce 401/403 por identidad o autorización. La respuesta HTTP 403 de CORS solo indica que el navegador presentó un origen web no permitido; no autentica usuarios ni evalúa roles/permisos. Los errores funcionales implementados y probados incluyen 400, 404 y 409. Esta diferencia se declara para revisión de la rúbrica.
 - **Acceso Cloud:** los listeners de aplicación están en loopback y el acceso demostrado usa SSH. El túnel es una restricción de acceso de red para esta demo, no una capa de autenticación de aplicación.
 - **Datos:** pruebas y demostraciones usan datos ficticios. La ausencia de autenticación impide presentar la solución como apta para información personal o financiera real.
 - **DIVIPOLA:** la API publica 1.103 registros tipo Municipio y excluye 18 áreas no municipalizadas y una isla, según la delimitación académica aprobada. No es una conclusión sobre residencia legal en esas áreas.
@@ -267,19 +275,19 @@ La matriz refleja entregables comprobables y riesgos; no constituye nota otorgad
 | Criterio de rúbrica | Puntaje máximo | Evidencia / ubicación | Estado | Observación o riesgo |
 |---|---:|---|---|---|
 | Frontend | 20 | Cuatro vistas, capturas y 26 Vitest; `evidence/task003`, `task004/responsive`, `QA_REPORT.md` | Implementado y verificado | Demostración audiovisual todavía pendiente. |
-| Backend | 20 | 15 operaciones OpenAPI, Maven 11, MySQL 235, Newman 22; `task004/` | Implementado y verificado | Desviación de autenticación/401/403 permanece explícita. |
-| Cloud | 20 | EC2, Nginx, systemd, Compose, SSH, puertos y persistencia; `DEPLOYMENT.md`, `evidence/task005/` | Implementado y verificado | Evidencias administrativas de Billing no adjuntas; capturas de consola pendientes. |
-| QA | 15 | Maven, Vitest, MySQL, Newman, 25 E2E, responsive y seguridad; `QA_REPORT.md` | Implementado y verificado | Resultados se sustentan en artefactos existentes, no en repetición para este informe. |
-| Video | 15 | Guion y checklist en `docs/delivery/` | Pendiente de grabación/publicación | Deben aparecer los integrantes; único integrante: Mario Pantoja Vargas. Publicar público o no listado y verificar URL por separado. |
+| Backend | 20 | 15 operaciones OpenAPI, Maven 13, MySQL 235, Newman 22; `task004/`, `task005-fix001/` | Implementado y verificado | Desviación de autenticación/autorización permanece explícita; CORS no la sustituye. |
+| Cloud | 20 | EC2, proxy Nginx, systemd, Compose, túnel SSH, puertos y persistencia; `DEPLOYMENT.md`, `evidence/task005-fix001/` | Implementado y verificado | Evidencias administrativas de Billing no adjuntas; capturas de consola pendientes. |
+| QA | 15 | Maven 13, Vitest, MySQL, Newman, 25 E2E, Chrome CRUD AWS, responsive y seguridad; `QA_REPORT.md` | Implementado y verificado | Se conservaron ejecuciones históricas; no se repitieron suites completas para actualizar este informe. |
+| Video | 15 | Guion y checklist en `docs/delivery/` | Pendiente de grabación/publicación | Presentar a Mario Pantoja Vargas, único integrante. Publicar público o no listado y verificar URL por separado. |
 | Documentación | 10 | README, documentación técnica, informe Markdown/PDF, evidencias y GitHub | Publicado y verificable | La publicación inicial de `main` quedó verificada en `80e401d7d145bc6571a6aaa68423b5d63275664a`; esta revisión queda registrada después en la rama. La grabación del video permanece pendiente. |
 
 ## 12. Conclusiones
 
-El resultado integra cuatro vistas con una API de 15 operaciones y dos entidades principales relacionadas. Las restricciones de identificación, integridad referencial y solicitud activa quedan respaldadas en reglas de servicio y base de datos. Las evidencias reportan 11 pruebas Maven, 26 Vitest, 235 comprobaciones contra MySQL, 22 aserciones Newman y 25 escenarios E2E únicos, además de verificaciones de persistencia y responsive design.
+El resultado integra cuatro vistas con una API de 15 operaciones y dos entidades principales relacionadas. Las restricciones de identificación, integridad referencial y solicitud activa quedan respaldadas en reglas de servicio y base de datos. Las evidencias reportan 13 pruebas Maven (11 funcionales previas y dos de CORS), 26 Vitest, 235 comprobaciones contra MySQL, 22 aserciones Newman y 25 escenarios E2E únicos. Chrome real también verificó operaciones CRUD en AWS por el túnel y MySQL conservó registros sintéticos después del reinicio.
 
 El despliegue AWS fue comprobado mediante SSH y navegador. La topología limita los servicios de aplicación a loopback y conserva la base mediante almacenamiento persistente. Su costo no es cero por definición: una estimación bruta de capacidad continua es aproximadamente USD 20.43 mensuales antes de cobertura; la base no incluye tráfico adicional ni impuestos. Billing mostró un estimado de USD 0.00 y “No data”, valores que no miden el consumo real ni indican por sí solos la cobertura de créditos.
 
-El producto cumple el propósito académico de recepción, validación y almacenamiento. No se debe interpretar como motor de crédito ni sistema listo para producción: carece de autenticación/autorización, depende del acceso SSH para la demostración y aplica una limitación territorial deliberada. La primera publicación verificada de `main` corresponde al commit `80e401d7d145bc6571a6aaa68423b5d63275664a`; las correcciones documentales de esta revisión se incorporan a continuación en la misma rama. El video de sustentación continúa pendiente de grabación y publicación.
+El producto cumple el propósito académico de recepción, validación y almacenamiento. No se debe interpretar como motor de crédito ni sistema listo para producción: carece de autenticación/autorización, depende del acceso SSH para la demostración y aplica una limitación territorial deliberada. El 403 CORS protege la lectura del navegador frente a orígenes no permitidos; no controla identidad ni permisos de usuario. El video de sustentación continúa pendiente de grabación y publicación, por lo que TASK-006 permanece `IN PROGRESS`.
 
 ## 13. Referencias
 

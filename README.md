@@ -72,7 +72,7 @@ Abre `http://localhost:5173`. Swagger UI queda disponible en `http://127.0.0.1:8
 
 ## Pruebas
 
-Resultados consolidados en [docs/QA_REPORT.md](docs/QA_REPORT.md) e indexados en [docs/evidence/README.md](docs/evidence/README.md): Maven 11/11, Vitest 26/26, 235 comprobaciones API/MySQL, Newman 22/22 y 25 escenarios E2E. Se verificó persistencia tras reinicio y responsive a 360/768/1440 px. Estos son conteos de ejecuciones documentadas; las comprobaciones auxiliares de persistencia se describen aparte y no se suman como suites nuevas.
+Resultados consolidados en [docs/QA_REPORT.md](docs/QA_REPORT.md) e indexados en [docs/evidence/README.md](docs/evidence/README.md): Maven 13/13 (incluye dos pruebas de CORS), Vitest 26/26, 235 comprobaciones API/MySQL, Newman 22/22 y 25 escenarios E2E. Chrome real verificó CRUD en AWS por túnel, y MySQL conservó registros sintéticos tras reiniciar Backend y base de datos; se limpiaron al finalizar. Responsive se revisó a 360/768/1440 px. Las ejecuciones previas de 11 pruebas Maven se conservan como evidencia histórica; el total actual es 13.
 
 ```bash
 (cd backend && ./mvnw verify)
@@ -98,6 +98,8 @@ ssh -i "$SSH_KEY" -N -L 127.0.0.1:18080:127.0.0.1:80 \
 
 Abre `http://127.0.0.1:18080`. Los pasos reproducibles, topología y límites económicos están en [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) y [docs/CLOUD_COSTS.md](docs/CLOUD_COSTS.md). No se afirma gratuidad indefinida: hay créditos promocionales con vencimiento y una tarifa pública indicativa después de la cobertura aplicable.
 
+La corrección de CORS conserva `Host` y los encabezados reenviados en Nginx y configura Spring para interpretarlos. El despliegue permite únicamente el origen local documentado del túnel; Chrome verificó altas, consultas, ediciones y borrados, y un origen no autorizado continuó recibiendo HTTP 403. Ese rechazo de origen no es autenticación ni autorización de usuarios, que permanecen fuera del alcance. Resultados y reproducción: [evidence/task005-fix001](docs/evidence/task005-fix001/README.md).
+
 ## Evidencias y entrega académica
 
 - [Índice de evidencias](docs/evidence/README.md)
@@ -109,7 +111,7 @@ Abre `http://127.0.0.1:18080`. Los pasos reproducibles, topología y límites ec
 
 ## Limitaciones
 
-- No implementa autenticación ni autorización. Por tanto, tampoco implementa 401/403 asociados a identidad y roles; es una desviación académica explicitada en la matriz.
+- No implementa autenticación ni autorización. Por tanto, tampoco implementa 401/403 asociados a identidad y roles; es una desviación académica explicitada en la matriz. Un 403 CORS solo rechaza un origen web no permitido y no controla identidad ni permisos.
 - El catálogo aplica la delimitación académica de DIVIPOLA descrita en [docs/DIVIPOLA_REVIEW.md](docs/DIVIPOLA_REVIEW.md).
 - Los datos de demostración deben ser ficticios. El producto no debe manejar información personal o financiera real.
 - El acceso Cloud de demostración requiere SSH; el docente verá el video y no accederá directamente al servidor.

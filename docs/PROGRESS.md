@@ -90,7 +90,18 @@ Completar las tareas de backend, frontend e integración según [ROADMAP.md](ROA
 - `ss` comprobó Nginx `127.0.0.1:80`, Backend `[::ffff:127.0.0.1]:8080` y MySQL `127.0.0.1:3306`; desde el cliente, los tres puertos públicos quedaron bloqueados.
 - Evidencias y reproducción: [`evidence/task005/README.md`](evidence/task005/README.md). Costos públicos indicativos documentados; el saldo privado de AWS no se consultó desde esta sesión.
 
-**Pendiente posterior a TASK-005:** informe PDF y video de sustentación, fases 7–8 de la hoja de ruta. Antes de prolongar la instancia, revisar saldo y consumo en AWS Billing.
+**Pendiente posterior a TASK-005:** video de sustentación, fase 8 de la hoja de ruta. El informe PDF se regeneró con la corrección de despliegue. Antes de prolongar la instancia, revisar saldo y consumo en AWS Billing.
+
+## TASK-005-FIX-001 — AWS CORS Correction
+
+**Estado: completada.** Se reprodujo el 403 `Invalid CORS request` del preflight a `/api/people`. Spring no tenía origen de despliegue configurado y usaba `http://localhost:5173`; Nginx reemplazaba Host con `$host` y perdía el puerto del túnel; Spring tampoco aplicaba estrategia de encabezados reenviados. La combinación hacía que el origen del navegador por el túnel no coincidiera.
+
+- Nginx conserva Host con puerto y envía `X-Forwarded-Host`/`X-Forwarded-Proto`; Spring usa `server.forward-headers-strategy: framework`.
+- Producción autoriza solo `http://127.0.0.1:18080`; un origen externo sigue recibiendo 403. No hubo wildcard ni cambios de red.
+- Preflight antes/después: 403/200. Chrome real aprobó vistas, catálogos, validación de edad, alta/consulta/edición/borrado, rechazo de duplicidad activa y Swagger. Limpieza: aprobada.
+- Maven 13/13; Vitest 26/26; ESLint y build aprobados. Persistencia MySQL tras reiniciar MySQL y Spring: aprobada; registros sintéticos eliminados.
+- Nginx, Backend y MySQL continúan enlazados a loopback. Puertos de aplicación 80/3306/8080 bloqueados desde Internet. Evidencia: [`evidence/task005-fix001/README.md`](evidence/task005-fix001/README.md).
+- Defectos abiertos de esta corrección: ninguno. Para la demostración, usar el origen de túnel `127.0.0.1:18080` documentado.
 
 ## TASK-006 — Final Delivery
 
@@ -99,11 +110,13 @@ Completar las tareas de backend, frontend e integración según [ROADMAP.md](ROA
 - Git/publicación: rama `main` publicada inicialmente y sincronizada con `origin/main` en `80e401d7d145bc6571a6aaa68423b5d63275664a`; este trabajo documental se añade después en la misma rama. El bloqueo de autenticación de los intentos iniciales quedó resuelto mediante publicación SSH desde la terminal del estudiante. Registro: [`GITHUB_PUBLICATION.md`](../GITHUB_PUBLICATION.md).
 - Se retiraron el ID de EC2 y la IP pública de copias publicables; scripts ahora requieren `EC2_HOST` y `SSH_KEY`. Se preservaron originales de los archivos editados en `.private-evidence-originals/`, excluida por `.gitignore`.
 - Contraseñas de desarrollo predefinidas se sustituyeron por variables de entorno obligatorias; `backend/.env.example` solo contiene placeholders. `.gitignore` excluye entornos privados, claves, dependencias, builds, logs no-evidencia y datos locales.
-- Conteos confirmados en reportes: 4 vistas; 15 operaciones REST; CRUD de 2 entidades; Maven 11; Vitest 26; MySQL 235 checks (más 2 checks de lectura tras reinicio informados separadamente); Newman 22; E2E 25 escenarios únicos. Responsive 360/768/1440; cero defectos críticos/altos abiertos en QA.
+- Conteos consolidados actuales: 4 vistas; 15 operaciones REST; CRUD de 2 entidades; Maven 13 (incluye 2 pruebas de CORS; la suite anterior de 11 se conserva como histórico); Vitest 26; MySQL 235 checks; Newman 22; E2E 25 escenarios únicos. Chrome también verificó CRUD AWS y persistencia posterior a reinicio. Responsive 360/768/1440; cero defectos críticos/altos abiertos en QA.
 - Datos de AWS informados el 26-12-2026 se separan de consumo real no medido y tarifa pública indicativa. La estimación bruta con EC2, gp3 e IPv4 es USD 20.43/mes. Se actualizaron `CLOUD_COSTS.md` y `DEPLOYMENT.md`.
 - Informe académico editable y PDF, guion de cinco minutos, checklist de grabación, matriz académica y checklist final preparados. Portada definitiva y sin enlace ni marcador de YouTube.
 - TASK-006-FIX-001: Maven/JDK 21 11/11; Vitest 26/26; ESLint y build pasaron; Compose normal y test config parsearon sin levantar servicios. Evidencia: [`evidence/task006/LOCAL_VERIFICATION.md`](evidence/task006/LOCAL_VERIFICATION.md). ESLint amplió su patrón a `.mjs` para comprobar el smoke script existente.
 - TASK-006-FIX-001 y TASK-006-FIX-002: COMPLETED. TASK-006-FIX-003: **COMPLETED** en esta revisión documental. Informe de 13 páginas regenerado e inspeccionado; portada, enlaces, HTTP, GitHub y fuentes reproducibles actualizados. No se repitieron suites funcionales. Pendientes de entrega: grabar/publicar el video y recibir, si se desea adjuntar, capturas administrativas de Billing anonimizadas. No hay bloqueo de autenticación GitHub vigente.
+
+- TASK-005-FIX-002: documentación de despliegue, README, guion e informe académico sincronizados con la corrección CORS. PDF actualizado a 14 páginas A4 e inspeccionado. Commit/push normal autorizado, sin force push; el hash se registra en el cierre de esta tarea. TASK-006 permanece **IN PROGRESS** hasta grabar y publicar el video.
 
 ### Actualización TASK-006-FIX-002 / FIX-003
 
